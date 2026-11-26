@@ -1,0 +1,1359 @@
+{
+  "challenges": [
+    {
+      "id": "first-program",
+      "chapter_id": "first-program",
+      "title": "Send a greeting",
+      "task": "Store the supplied message, then display it once.",
+      "starter": "message = \"Hello, explorer!\"\n# Display the message\n",
+      "expected": "Hello, explorer!",
+      "hints": [
+        "Keep text inside matching quotes.",
+        "print(message) reads the stored text."
+      ]
+    },
+    {
+      "id": "first-program-practice",
+      "chapter_id": "first-program",
+      "title": "Two-line quest card",
+      "task": "Print title, then status on a separate line.",
+      "starter": "title = \"CodeQuest\"\nstatus = \"Ready\"\n# Display both lines\n",
+      "expected": "CodeQuest\nReady",
+      "hints": [
+        "Use two print calls.",
+        "Print title first and status second."
+      ]
+    },
+    {
+      "id": "variables",
+      "title": "Collect the bonus",
+      "task": "Create score with value 10, add a bonus of 5, then print the result.",
+      "starter": "score = 10\n# Add a bonus of 5\nprint(score)\n",
+      "expected": "15",
+      "hints": [
+        "Update score before displaying it.",
+        "Use score = score + 5 on the second line."
+      ],
+      "chapter_id": "variables"
+    },
+    {
+      "id": "variables-practice",
+      "chapter_id": "variables",
+      "title": "Spend your coins",
+      "task": "Subtract cost from wallet, then print the updated wallet.",
+      "starter": "wallet = 20\ncost = 7\n# Update wallet\n",
+      "expected": "13",
+      "hints": [
+        "Read the old wallet value before subtracting.",
+        "Assign wallet - cost back to wallet."
+      ]
+    },
+    {
+      "id": "types",
+      "chapter_id": "types",
+      "title": "Turn text into points",
+      "task": "Convert points_text to an integer, add 5 and print the result.",
+      "starter": "points_text = \"12\"\n# Convert before adding\n",
+      "expected": "17",
+      "hints": [
+        "A quoted number is a string.",
+        "int(points_text) converts valid whole-number text."
+      ]
+    },
+    {
+      "id": "types-practice",
+      "chapter_id": "types",
+      "title": "Measure a distance",
+      "task": "Convert distance_text to float and print twice that distance.",
+      "starter": "distance_text = \"2.5\"\n# Convert decimal text\n",
+      "expected": "5.0",
+      "hints": [
+        "Decimal text needs float rather than int.",
+        "Multiply the converted distance by 2."
+      ]
+    },
+    {
+      "id": "operators",
+      "chapter_id": "operators",
+      "title": "Divide the treasure",
+      "task": "Print complete groups of 5 coins, then the remainder on a new line.",
+      "starter": "coins = 17\n# Compute groups and remainder\n",
+      "expected": "3\n2",
+      "hints": [
+        "Use // for complete groups.",
+        "Use % for what remains."
+      ]
+    },
+    {
+      "id": "operators-practice",
+      "chapter_id": "operators",
+      "title": "Price a supply order",
+      "task": "Print price multiplied by quantity, minus discount.",
+      "starter": "price = 4\nquantity = 3\ndiscount = 2\n# Calculate the total\n",
+      "expected": "10",
+      "hints": [
+        "Multiply before subtracting the discount.",
+        "Store price * quantity - discount in total."
+      ]
+    },
+    {
+      "id": "strings",
+      "chapter_id": "strings",
+      "title": "Clean a player name",
+      "task": "Remove surrounding spaces, capitalize the name with title(), then print Hello followed by one space and the cleaned name.",
+      "starter": "name = \"  maya  \"\n# Clean and greet\n",
+      "expected": "Hello Maya",
+      "hints": [
+        "strip removes spaces at the ends.",
+        "title returns capitalized words; insert clean in an f-string."
+      ]
+    },
+    {
+      "id": "strings-practice",
+      "chapter_id": "strings",
+      "title": "Read the secret prefix",
+      "task": "Print the first three characters of code_word, then its length on another line.",
+      "starter": "code_word = \"PYTHON\"\n# Slice and count\n",
+      "expected": "PYT\n6",
+      "hints": [
+        "A slice stops before its ending index.",
+        "code_word[:3] and len(code_word) provide the two values."
+      ]
+    },
+    {
+      "id": "conditions",
+      "title": "Open the castle gate",
+      "task": "Set coins to 8. Print Enter when coins is at least 5; otherwise print Wait.",
+      "starter": "coins = 8\n# Use if and else to choose a message\n",
+      "expected": "Enter",
+      "hints": [
+        "Compare coins with 5 using >=.",
+        "Use a colon and indent print(\"Enter\") inside the if block."
+      ],
+      "chapter_id": "conditions"
+    },
+    {
+      "id": "conditions-practice",
+      "chapter_id": "conditions",
+      "title": "Check an even number",
+      "task": "Print Even if number is divisible by 2; otherwise print Odd.",
+      "starter": "number = 6\n# Choose a message\n",
+      "expected": "Even",
+      "hints": [
+        "Use a remainder to check divisibility.",
+        "Compare number % 2 with 0."
+      ]
+    },
+    {
+      "id": "loops",
+      "title": "Count your treasure",
+      "task": "Use a for loop to add the numbers 1, 2, and 3. Print the final total once. Preserve the supplied starting total; the checker also tries nonzero starting totals.",
+      "starter": "total = 0\n# Add each number to total in a loop\nprint(total)\n",
+      "expected": "6",
+      "hints": [
+        "range(1, 4) visits 1, 2, and 3.",
+        "Inside the loop, use total = total + number. Keep print outside the loop."
+      ],
+      "chapter_id": "loops"
+    },
+    {
+      "id": "loops-practice",
+      "chapter_id": "loops",
+      "title": "Count to a target",
+      "task": "Use range to print each whole number from 1 through limit, one per line.",
+      "starter": "limit = 3\n# Repeat from 1 to limit inclusive\n",
+      "expected": "1\n2\n3",
+      "hints": [
+        "range excludes its stop value.",
+        "Use limit + 1 for the stop bound."
+      ]
+    },
+    {
+      "id": "while-loops",
+      "chapter_id": "while-loops",
+      "title": "Launch countdown",
+      "task": "Use while to print count down to 1, then print Go!.",
+      "starter": "count = 3\n# Count down with while\n",
+      "expected": "3\n2\n1\nGo!",
+      "hints": [
+        "Update count inside the loop.",
+        "Subtract one each time and keep Go! outside the loop."
+      ]
+    },
+    {
+      "id": "while-loops-practice",
+      "chapter_id": "while-loops",
+      "title": "Recharge your energy",
+      "task": "Use while to increase energy by 1 until it is at least 5, then print energy.",
+      "starter": "energy = 2\n# Recharge until 5\n",
+      "expected": "5",
+      "hints": [
+        "A loop may run zero times.",
+        "Keep increasing energy while energy < 5."
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Double your power",
+      "task": "Define double(n) to return n multiplied by 2. Print double(4).",
+      "starter": "def double(n):\n    # Return double the input\n    pass\n\nprint(double(4))\n",
+      "expected": "8",
+      "hints": [
+        "A function sends a result back with return.",
+        "Replace pass with return n * 2."
+      ],
+      "chapter_id": "functions"
+    },
+    {
+      "id": "functions-practice",
+      "chapter_id": "functions",
+      "title": "Add a reusable bonus",
+      "task": "Define add_bonus(points) returning points + 5. Print add_bonus(10).",
+      "starter": "def add_bonus(points):\n    pass\n\nprint(add_bonus(10))\n",
+      "expected": "15",
+      "hints": [
+        "Use return, not print, inside the function.",
+        "Return points + 5."
+      ]
+    },
+    {
+      "id": "lists",
+      "title": "Pack for adventure",
+      "task": "Start with a list containing map. Append key, then print the list length.",
+      "starter": "inventory = [\"map\"]\n# Add a key to the inventory\nprint(len(inventory))\n",
+      "expected": "2",
+      "hints": [
+        "append adds a new item at the end of a list.",
+        "Use inventory.append(\"key\") before printing the length."
+      ],
+      "chapter_id": "lists"
+    },
+    {
+      "id": "lists-practice",
+      "chapter_id": "lists",
+      "title": "Total a collection",
+      "task": "Use a for loop to sum numbers and print the total.",
+      "starter": "numbers = [2, 4, 6]\n# Start a total and visit every number\n",
+      "expected": "12",
+      "hints": [
+        "Initialize total before the loop.",
+        "Add each number to total, then print once after the loop."
+      ]
+    },
+    {
+      "id": "dictionaries",
+      "chapter_id": "dictionaries",
+      "title": "Upgrade the player",
+      "task": "Increase player[\"level\"] by 1 and print the updated level.",
+      "starter": "player = {\"name\": \"Maya\", \"level\": 2}\n# Update the level entry\n",
+      "expected": "3",
+      "hints": [
+        "Access the value using its string key.",
+        "Update player[\"level\"] rather than creating a separate variable."
+      ]
+    },
+    {
+      "id": "dictionaries-practice",
+      "chapter_id": "dictionaries",
+      "title": "Find missing coins",
+      "task": "Read coins from bag with a default of 0, add 5, and print the result.",
+      "starter": "bag = {\"coins\": 3}\n# Read safely even if coins is absent\n",
+      "expected": "8",
+      "hints": [
+        "Bracket access fails for a missing key.",
+        "bag.get(\"coins\", 0) supplies a fallback."
+      ]
+    },
+    {
+      "id": "project",
+      "chapter_id": "project",
+      "title": "Complete the quest",
+      "task": "Sum scores with a loop. Print Quest complete if the total is at least 10; otherwise print Keep exploring.",
+      "starter": "scores = [3, 5, 2]\n# Combine a loop and a condition\n",
+      "expected": "Quest complete",
+      "hints": [
+        "Solve the total first, then choose the message.",
+        "Test >= 10 rather than > 10."
+      ]
+    },
+    {
+      "id": "project-practice",
+      "chapter_id": "project",
+      "title": "Summarize an inventory",
+      "task": "Print the sum of all counts in bag, then print Ready if that total is at least 3; otherwise print Collect more.",
+      "starter": "bag = {\"keys\": 2, \"maps\": 1}\n# Sum the values and choose a message\n",
+      "expected": "3\nReady",
+      "hints": [
+        "values() visits counts rather than item names.",
+        "Start total at zero, add each count, then compare it with 3."
+      ]
+    }
+  ],
+  "solutions": {
+    "variables": {
+      "code": "score = 10\nscore = score + 5\nprint(score)\n",
+      "summary": "Store the starting score, update it with a bonus, and display the updated value.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Create score and store the integer 10."
+        },
+        {
+          "line": 2,
+          "text": "Read the old score, add 5, and store 15 back in score."
+        },
+        {
+          "line": 3,
+          "text": "Print the current score, which is now 15."
+        }
+      ]
+    },
+    "conditions": {
+      "code": "coins = 8\nif coins >= 5:\n    print(\"Enter\")\nelse:\n    print(\"Wait\")\n",
+      "summary": "Use a comparison to choose exactly one message.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Start with eight coins."
+        },
+        {
+          "line": 2,
+          "text": "Check whether coins is at least five. The comparison is True for 8."
+        },
+        {
+          "line": 3,
+          "text": "This indented line runs for a True condition, so Enter is printed."
+        },
+        {
+          "line": 4,
+          "text": "else introduces the alternative branch for a False condition."
+        },
+        {
+          "line": 5,
+          "text": "Wait is printed only if coins is below five; this branch is skipped for 8."
+        }
+      ]
+    },
+    "loops": {
+      "code": "total = 0\nfor number in range(1, 4):\n    total = total + number\nprint(total)\n",
+      "summary": "Accumulate a running total and print it once after the loop.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Initialize the running total to zero before the loop starts."
+        },
+        {
+          "line": 2,
+          "text": "range(1, 4) supplies 1, 2 and 3. Its stop value, 4, is excluded."
+        },
+        {
+          "line": 3,
+          "text": "Add each number to total. The total becomes 1, then 3, then 6."
+        },
+        {
+          "line": 4,
+          "text": "This line is outside the loop, so it prints the final value 6 once."
+        }
+      ]
+    },
+    "functions": {
+      "code": "def double(n):\n    return n * 2\n\nprint(double(4))\n",
+      "summary": "Return a reusable calculation from a function, then print the returned result.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Define double with one parameter, n. Defining it does not run its body."
+        },
+        {
+          "line": 2,
+          "text": "When called, compute n times two and return that result to the caller."
+        },
+        {
+          "line": 4,
+          "text": "Call double with 4. It returns 8, and the outer print displays 8."
+        }
+      ]
+    },
+    "lists": {
+      "code": "inventory = [\"map\"]\ninventory.append(\"key\")\nprint(len(inventory))\n",
+      "summary": "Add an item to a list, then count its items.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Create a list containing one item: the string map."
+        },
+        {
+          "line": 2,
+          "text": "append adds the string key to the end. The list now contains map and key."
+        },
+        {
+          "line": 3,
+          "text": "len returns the number of items, 2, which print displays."
+        }
+      ]
+    },
+    "first-program": {
+      "code": "message = \"Hello, explorer!\"\nprint(message)\n",
+      "summary": "print reads the message variable and displays its value.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "first-program-practice": {
+      "code": "title = \"CodeQuest\"\nstatus = \"Ready\"\nprint(title)\nprint(status)\n",
+      "summary": "Two print calls preserve the requested line order.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 3,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        },
+        {
+          "line": 4,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "variables-practice": {
+      "code": "wallet = 20\ncost = 7\nwallet = wallet - cost\nprint(wallet)\n",
+      "summary": "Assignment stores the result of subtraction before print reads it.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 3,
+          "text": "Subtract the purchase cost from the old wallet value and store the remaining balance."
+        },
+        {
+          "line": 4,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "types": {
+      "code": "points_text = \"12\"\npoints = int(points_text)\nprint(points + 5)\n",
+      "summary": "int converts the input so + performs numeric addition.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Convert valid whole-number text into an integer before doing arithmetic."
+        },
+        {
+          "line": 3,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "types-practice": {
+      "code": "distance_text = \"2.5\"\ndistance = float(distance_text)\nprint(distance * 2)\n",
+      "summary": "float accepts decimal text; multiplication produces a float.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Convert valid decimal text into a floating-point number."
+        },
+        {
+          "line": 3,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "operators": {
+      "code": "coins = 17\nprint(coins // 5)\nprint(coins % 5)\n",
+      "summary": "Floor division counts groups and modulo counts leftover coins.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        },
+        {
+          "line": 3,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "operators-practice": {
+      "code": "price = 4\nquantity = 3\ndiscount = 2\ntotal = price * quantity - discount\nprint(total)\n",
+      "summary": "Multiplication computes the order subtotal before subtraction.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 3,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 4,
+          "text": "Multiply price by quantity, then subtract the discount and store the result."
+        },
+        {
+          "line": 5,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "strings": {
+      "code": "name = \"  maya  \"\nclean = name.strip().title()\nprint(f\"Hello {clean}\")\n",
+      "summary": "Both methods return strings; the f-string inserts the cleaned value.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Remove surrounding whitespace and title-case the returned text; store the cleaned string."
+        },
+        {
+          "line": 3,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "strings-practice": {
+      "code": "code_word = \"PYTHON\"\nprint(code_word[:3])\nprint(len(code_word))\n",
+      "summary": "The slice safely handles short or empty strings; len counts all characters.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        },
+        {
+          "line": 3,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "conditions-practice": {
+      "code": "number = 6\nif number % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")\n",
+      "summary": "An even number has remainder zero when divided by two.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Evaluate the comparison. Only a True result enters this indented branch."
+        },
+        {
+          "line": 3,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        },
+        {
+          "line": 4,
+          "text": "Run this alternative block only when the matching if condition was False."
+        },
+        {
+          "line": 5,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "loops-practice": {
+      "code": "limit = 3\nfor number in range(1, limit + 1):\n    print(number)\n",
+      "summary": "The inclusive target requires a stop one above limit; zero yields no iterations.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Take the next number from range. The stop bound is excluded; run the indented body once per number."
+        },
+        {
+          "line": 3,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "while-loops": {
+      "code": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"Go!\")\n",
+      "summary": "The decreasing counter makes the loop finish; Go! always prints afterward.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Check the condition before each repetition. A False result skips or finishes this loop."
+        },
+        {
+          "line": 3,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        },
+        {
+          "line": 4,
+          "text": "Update the stored value using its old value. In a loop, this happens once per iteration."
+        },
+        {
+          "line": 5,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "while-loops-practice": {
+      "code": "energy = 2\nwhile energy < 5:\n    energy += 1\nprint(energy)\n",
+      "summary": "Energy below five rises to five; values already at or above five stay unchanged.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Check the condition before each repetition. A False result skips or finishes this loop."
+        },
+        {
+          "line": 3,
+          "text": "Update the stored value using its old value. In a loop, this happens once per iteration."
+        },
+        {
+          "line": 4,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "functions-practice": {
+      "code": "def add_bonus(points):\n    return points + 5\n\nprint(add_bonus(10))\n",
+      "summary": "return supplies the computed result to the caller.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Define a reusable function. Its indented body runs only when the function is called."
+        },
+        {
+          "line": 2,
+          "text": "Calculate the expression and send its value back to the caller."
+        },
+        {
+          "line": 4,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "lists-practice": {
+      "code": "numbers = [2, 4, 6]\ntotal = 0\nfor number in numbers:\n    total += number\nprint(total)\n",
+      "summary": "An accumulator adds each list element and remains zero for an empty list.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Initialize the accumulator before repetition so an empty collection still gives a total of zero."
+        },
+        {
+          "line": 3,
+          "text": "Visit each value in the collection and run the indented body once per value."
+        },
+        {
+          "line": 4,
+          "text": "Update the stored value using its old value. In a loop, this happens once per iteration."
+        },
+        {
+          "line": 5,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "dictionaries": {
+      "code": "player = {\"name\": \"Maya\", \"level\": 2}\nplayer[\"level\"] += 1\nprint(player[\"level\"])\n",
+      "summary": "Key lookup reads the old value and augmented assignment replaces it.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Update the stored value using its old value. In a loop, this happens once per iteration."
+        },
+        {
+          "line": 3,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "dictionaries-practice": {
+      "code": "bag = {\"coins\": 3}\ncoins = bag.get(\"coins\", 0)\nprint(coins + 5)\n",
+      "summary": "get handles the absent key without a KeyError, then numeric addition adds the bonus.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Look up the key; use the supplied default if the key is absent."
+        },
+        {
+          "line": 3,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "project": {
+      "code": "scores = [3, 5, 2]\ntotal = 0\nfor score in scores:\n    total += score\nif total >= 10:\n    print(\"Quest complete\")\nelse:\n    print(\"Keep exploring\")\n",
+      "summary": "The loop calculates a total; the condition correctly includes the threshold ten.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Initialize the accumulator before repetition so an empty collection still gives a total of zero."
+        },
+        {
+          "line": 3,
+          "text": "Visit each value in the collection and run the indented body once per value."
+        },
+        {
+          "line": 4,
+          "text": "Update the stored value using its old value. In a loop, this happens once per iteration."
+        },
+        {
+          "line": 5,
+          "text": "Evaluate the comparison. Only a True result enters this indented branch."
+        },
+        {
+          "line": 6,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        },
+        {
+          "line": 7,
+          "text": "Run this alternative block only when the matching if condition was False."
+        },
+        {
+          "line": 8,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    },
+    "project-practice": {
+      "code": "bag = {\"keys\": 2, \"maps\": 1}\ntotal = 0\nfor count in bag.values():\n    total += count\nprint(total)\nif total >= 3:\n    print(\"Ready\")\nelse:\n    print(\"Collect more\")\n",
+      "summary": "The dictionary values supply the counts. One condition summarizes the accumulated result.",
+      "steps": [
+        {
+          "line": 1,
+          "text": "Assign the value on the right to the name on the left. The checker supplies alternate starting values here."
+        },
+        {
+          "line": 2,
+          "text": "Initialize the accumulator before repetition so an empty collection still gives a total of zero."
+        },
+        {
+          "line": 3,
+          "text": "Visit each value in the collection and run the indented body once per value."
+        },
+        {
+          "line": 4,
+          "text": "Update the stored value using its old value. In a loop, this happens once per iteration."
+        },
+        {
+          "line": 5,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        },
+        {
+          "line": 6,
+          "text": "Evaluate the comparison. Only a True result enters this indented branch."
+        },
+        {
+          "line": 7,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        },
+        {
+          "line": 8,
+          "text": "Run this alternative block only when the matching if condition was False."
+        },
+        {
+          "line": 9,
+          "text": "Evaluate the value inside print and display it on a new output line."
+        }
+      ]
+    }
+  },
+  "tests": {
+    "variables": [
+      {
+        "inputs": {
+          "score": 10
+        },
+        "expected": "15"
+      },
+      {
+        "inputs": {
+          "score": 0
+        },
+        "expected": "5"
+      },
+      {
+        "inputs": {
+          "score": -5
+        },
+        "expected": "0"
+      }
+    ],
+    "conditions": [
+      {
+        "inputs": {
+          "coins": 8
+        },
+        "expected": "Enter"
+      },
+      {
+        "inputs": {
+          "coins": 5
+        },
+        "expected": "Enter"
+      },
+      {
+        "inputs": {
+          "coins": 2
+        },
+        "expected": "Wait"
+      }
+    ],
+    "loops": [
+      {
+        "inputs": {
+          "total": 0
+        },
+        "expected": "6"
+      },
+      {
+        "inputs": {
+          "total": 5
+        },
+        "expected": "11"
+      },
+      {
+        "inputs": {
+          "total": -3
+        },
+        "expected": "3"
+      }
+    ],
+    "functions": [
+      {
+        "call": {
+          "name": "double",
+          "args": [
+            4
+          ]
+        },
+        "expected": "8"
+      },
+      {
+        "call": {
+          "name": "double",
+          "args": [
+            0
+          ]
+        },
+        "expected": "0"
+      },
+      {
+        "call": {
+          "name": "double",
+          "args": [
+            -3
+          ]
+        },
+        "expected": "-6"
+      }
+    ],
+    "lists": [
+      {
+        "inputs": {
+          "inventory": [
+            "map"
+          ]
+        },
+        "expected": "2"
+      },
+      {
+        "inputs": {
+          "inventory": []
+        },
+        "expected": "1"
+      },
+      {
+        "inputs": {
+          "inventory": [
+            "map",
+            "torch"
+          ]
+        },
+        "expected": "3"
+      }
+    ],
+    "first-program": [
+      {
+        "inputs": {
+          "message": "Hello, explorer!"
+        },
+        "expected": "Hello, explorer!"
+      },
+      {
+        "inputs": {
+          "message": "Go!"
+        },
+        "expected": "Go!"
+      },
+      {
+        "inputs": {
+          "message": ""
+        },
+        "expected": ""
+      }
+    ],
+    "first-program-practice": [
+      {
+        "inputs": {
+          "title": "CodeQuest"
+        },
+        "expected": "CodeQuest\nReady"
+      },
+      {
+        "inputs": {
+          "title": "Python"
+        },
+        "expected": "Python\nReady"
+      },
+      {
+        "inputs": {
+          "title": "Quest"
+        },
+        "expected": "Quest\nReady"
+      }
+    ],
+    "variables-practice": [
+      {
+        "inputs": {
+          "wallet": 20
+        },
+        "expected": "13"
+      },
+      {
+        "inputs": {
+          "wallet": 7
+        },
+        "expected": "0"
+      },
+      {
+        "inputs": {
+          "wallet": 0
+        },
+        "expected": "-7"
+      }
+    ],
+    "types": [
+      {
+        "inputs": {
+          "points_text": "12"
+        },
+        "expected": "17"
+      },
+      {
+        "inputs": {
+          "points_text": "0"
+        },
+        "expected": "5"
+      },
+      {
+        "inputs": {
+          "points_text": "-5"
+        },
+        "expected": "0"
+      }
+    ],
+    "types-practice": [
+      {
+        "inputs": {
+          "distance_text": "2.5"
+        },
+        "expected": "5.0"
+      },
+      {
+        "inputs": {
+          "distance_text": "0"
+        },
+        "expected": "0.0"
+      },
+      {
+        "inputs": {
+          "distance_text": "1.25"
+        },
+        "expected": "2.5"
+      }
+    ],
+    "operators": [
+      {
+        "inputs": {
+          "coins": 17
+        },
+        "expected": "3\n2"
+      },
+      {
+        "inputs": {
+          "coins": 5
+        },
+        "expected": "1\n0"
+      },
+      {
+        "inputs": {
+          "coins": 0
+        },
+        "expected": "0\n0"
+      }
+    ],
+    "operators-practice": [
+      {
+        "inputs": {
+          "quantity": 3
+        },
+        "expected": "10"
+      },
+      {
+        "inputs": {
+          "quantity": 1
+        },
+        "expected": "2"
+      },
+      {
+        "inputs": {
+          "quantity": 0
+        },
+        "expected": "-2"
+      }
+    ],
+    "strings": [
+      {
+        "inputs": {
+          "name": "  maya  "
+        },
+        "expected": "Hello Maya"
+      },
+      {
+        "inputs": {
+          "name": "RAHIL"
+        },
+        "expected": "Hello Rahil"
+      },
+      {
+        "inputs": {
+          "name": "  alex"
+        },
+        "expected": "Hello Alex"
+      }
+    ],
+    "strings-practice": [
+      {
+        "inputs": {
+          "code_word": "PYTHON"
+        },
+        "expected": "PYT\n6"
+      },
+      {
+        "inputs": {
+          "code_word": "GO"
+        },
+        "expected": "GO\n2"
+      },
+      {
+        "inputs": {
+          "code_word": ""
+        },
+        "expected": "\n0"
+      }
+    ],
+    "conditions-practice": [
+      {
+        "inputs": {
+          "number": 6
+        },
+        "expected": "Even"
+      },
+      {
+        "inputs": {
+          "number": 3
+        },
+        "expected": "Odd"
+      },
+      {
+        "inputs": {
+          "number": 0
+        },
+        "expected": "Even"
+      }
+    ],
+    "loops-practice": [
+      {
+        "inputs": {
+          "limit": 3
+        },
+        "expected": "1\n2\n3"
+      },
+      {
+        "inputs": {
+          "limit": 1
+        },
+        "expected": "1"
+      },
+      {
+        "inputs": {
+          "limit": 0
+        },
+        "expected": ""
+      }
+    ],
+    "while-loops": [
+      {
+        "inputs": {
+          "count": 3
+        },
+        "expected": "3\n2\n1\nGo!"
+      },
+      {
+        "inputs": {
+          "count": 1
+        },
+        "expected": "1\nGo!"
+      },
+      {
+        "inputs": {
+          "count": 0
+        },
+        "expected": "Go!"
+      }
+    ],
+    "while-loops-practice": [
+      {
+        "inputs": {
+          "energy": 2
+        },
+        "expected": "5"
+      },
+      {
+        "inputs": {
+          "energy": 5
+        },
+        "expected": "5"
+      },
+      {
+        "inputs": {
+          "energy": 7
+        },
+        "expected": "7"
+      }
+    ],
+    "functions-practice": [
+      {
+        "call": {
+          "name": "add_bonus",
+          "args": [
+            10
+          ]
+        },
+        "expected": "15"
+      },
+      {
+        "call": {
+          "name": "add_bonus",
+          "args": [
+            0
+          ]
+        },
+        "expected": "5"
+      },
+      {
+        "call": {
+          "name": "add_bonus",
+          "args": [
+            -5
+          ]
+        },
+        "expected": "0"
+      }
+    ],
+    "lists-practice": [
+      {
+        "inputs": {
+          "numbers": [
+            2,
+            4,
+            6
+          ]
+        },
+        "expected": "12"
+      },
+      {
+        "inputs": {
+          "numbers": []
+        },
+        "expected": "0"
+      },
+      {
+        "inputs": {
+          "numbers": [
+            -2,
+            3
+          ]
+        },
+        "expected": "1"
+      }
+    ],
+    "dictionaries": [
+      {
+        "inputs": {
+          "player": {
+            "name": "Maya",
+            "level": 2
+          }
+        },
+        "expected": "3"
+      },
+      {
+        "inputs": {
+          "player": {
+            "name": "Alex",
+            "level": 0
+          }
+        },
+        "expected": "1"
+      },
+      {
+        "inputs": {
+          "player": {
+            "name": "Kai",
+            "level": 9
+          }
+        },
+        "expected": "10"
+      }
+    ],
+    "dictionaries-practice": [
+      {
+        "inputs": {
+          "bag": {
+            "coins": 3
+          }
+        },
+        "expected": "8"
+      },
+      {
+        "inputs": {
+          "bag": {}
+        },
+        "expected": "5"
+      },
+      {
+        "inputs": {
+          "bag": {
+            "coins": 0
+          }
+        },
+        "expected": "5"
+      }
+    ],
+    "project": [
+      {
+        "inputs": {
+          "scores": [
+            3,
+            5,
+            2
+          ]
+        },
+        "expected": "Quest complete"
+      },
+      {
+        "inputs": {
+          "scores": [
+            4,
+            5
+          ]
+        },
+        "expected": "Keep exploring"
+      },
+      {
+        "inputs": {
+          "scores": []
+        },
+        "expected": "Keep exploring"
+      }
+    ],
+    "project-practice": [
+      {
+        "inputs": {
+          "bag": {
+            "keys": 2,
+            "maps": 1
+          }
+        },
+        "expected": "3\nReady"
+      },
+      {
+        "inputs": {
+          "bag": {
+            "keys": 1
+          }
+        },
+        "expected": "1\nCollect more"
+      },
+      {
+        "inputs": {
+          "bag": {}
+        },
+        "expected": "0\nCollect more"
+      }
+    ]
+  }
+}

@@ -1,0 +1,679 @@
+[
+  {
+    "id": "first-program",
+    "title": "Your first Python program",
+    "subtitle": "Give the computer clear instructions.",
+    "objective": "Run a short script and distinguish code, output and comments.",
+    "minutes": 12,
+    "paragraphs": [
+      "Python follows statements in order, from top to bottom. A script is a text file of those instructions, usually ending in .py. Our editor supplies that file for you.",
+      "print() displays values. Put text inside matching single or double quotes. Parentheses enclose what you pass to the function. A comment begins with # outside a string; Python ignores the rest of that line.",
+      "Code is the instruction you write; output is what the instruction displays. Quotes surrounding a string in source code do not appear in printed output. Python needs exact spelling and lowercase print."
+    ],
+    "code": "print(\"Welcome, explorer!\")\n# This line is a note\nprint(\"Quest begins\")",
+    "output": "Welcome, explorer!\nQuest begins",
+    "walkthrough": [
+      "The first print displays one line of text.",
+      "The comment produces no output.",
+      "The last print displays a second line."
+    ],
+    "tip": "Read an error from its last line first. Check the named line, then look for matching quotes and parentheses.",
+    "questions": [
+      {
+        "prompt": "Which line displays Hello?",
+        "options": [
+          "print(\"Hello\")",
+          "Print(\"Hello\")",
+          "Hello"
+        ],
+        "correct": 0,
+        "hint": "Python names are case-sensitive.",
+        "explanation": "print is lowercase and text needs quotes."
+      },
+      {
+        "prompt": "What happens to a comment?",
+        "options": [
+          "It prints automatically",
+          "Python ignores it",
+          "It creates a variable"
+        ],
+        "correct": 1,
+        "hint": "A comment is a note for humans.",
+        "explanation": "Text after # outside a string is ignored by Python."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Predict before you run",
+        "paragraphs": [
+          "Two separate print calls produce two output lines. Inside quotes, # is ordinary text rather than a comment. Try changing a message, predict the output, and then run it."
+        ],
+        "code": "print(\"# ready\")\nprint(\"Go!\")",
+        "output": "# ready\nGo!",
+        "explanation": "Each call prints exactly its string. A # inside quotes is part of the string."
+      }
+    ],
+    "visualizable": true
+  },
+  {
+    "id": "variables",
+    "title": "Variables are named boxes",
+    "subtitle": "Remember information with a name.",
+    "minutes": 8,
+    "objective": "Create a variable and predict its value after reassignment.",
+    "paragraphs": [
+      "A variable is a name that refers to a value. A labelled box is a useful first mental model: you use the name whenever you need the information. In Python, names actually refer to objects rather than literal boxes.",
+      "Use = to assign a value. Python evaluates the right side first, then associates that result with the name on the left. Text values (strings) need quotation marks; whole numbers (integers) do not.",
+      "You can assign a new value to an existing name. Python is case-sensitive: score and Score are different names. print() displays a value in the output."
+    ],
+    "code": "score = 10\nscore = score + 5\nprint(score)",
+    "output": "15",
+    "walkthrough": [
+      "score starts with the integer 10.",
+      "The old value 10 is read, 5 is added, and score now refers to 15.",
+      "print(score) displays 15."
+    ],
+    "tip": "Choose descriptive names such as player_name. Use quotes for text: player_name = \"Maya\".",
+    "questions": [
+      {
+        "prompt": "Which line stores the text Maya in a variable?",
+        "options": [
+          "player_name = Maya",
+          "player_name = \"Maya\"",
+          "print(\"Maya\")"
+        ],
+        "correct": 1,
+        "hint": "Text needs quotation marks, and assignment uses =.",
+        "explanation": "player_name = \"Maya\" assigns a string. Without quotes, Python would look for a variable named Maya. print only displays text."
+      },
+      {
+        "prompt": "What does this program display?",
+        "code": "coins = 3\ncoins = coins + 2\nprint(coins)",
+        "options": [
+          "3",
+          "2",
+          "5"
+        ],
+        "correct": 2,
+        "hint": "Read the second line using the old value of coins.",
+        "explanation": "The right side becomes 3 + 2. coins is reassigned to 5, so print displays 5."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Names can refer to the same value",
+        "paragraphs": [
+          "Assigning one integer variable to another copies the reference to the current value. Reassigning the first name does not reassign the second."
+        ],
+        "code": "coins = 4\nsaved = coins\ncoins = coins + 1\nprint(saved)\nprint(coins)",
+        "output": "4\n5",
+        "explanation": "saved still refers to 4. coins now refers to 5."
+      }
+    ],
+    "visualizable": true
+  },
+  {
+    "id": "types",
+    "title": "Know your data",
+    "subtitle": "Numbers, text and Boolean values.",
+    "objective": "Recognize basic types and convert numeric text safely.",
+    "minutes": 12,
+    "paragraphs": [
+      "Integers such as 7 represent whole numbers. Floats such as 2.5 represent numbers with a fractional part. Strings such as \"7\" represent text. True and False are Boolean values; their capitalization matters.",
+      "The same-looking value can behave differently depending on its type: 3 + 4 is 7, while \"3\" + \"4\" is \"34\". Use int(text) for whole-number text, float(text) for decimal text and str(value) to make text.",
+      "Conversion can fail. int(\"hello\") raises ValueError, and int(\"2.5\") also fails; float(\"2.5\") works. Check what your data contains before converting it."
+    ],
+    "code": "coins_text = \"12\"\ncoins = int(coins_text)\nprint(coins + 3)",
+    "output": "15",
+    "walkthrough": [
+      "coins_text stores a string.",
+      "int converts valid whole-number text to an integer.",
+      "Addition now works numerically."
+    ],
+    "tip": "type(value) can help inspect a value in normal practice. The visualizer supports a smaller set of calls than normal Run.",
+    "questions": [
+      {
+        "prompt": "What is \"4\" + \"2\"?",
+        "options": [
+          "6",
+          "42",
+          "An integer"
+        ],
+        "correct": 1,
+        "hint": "Both operands are text.",
+        "explanation": "+ joins two strings rather than adding numbers."
+      },
+      {
+        "prompt": "Which conversion succeeds?",
+        "options": [
+          "int(\"two\")",
+          "int(\"2.5\")",
+          "int(\"2\")"
+        ],
+        "correct": 2,
+        "hint": "int needs whole-number text.",
+        "explanation": "\"2\" is valid integer text. Decimal text needs float first."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Convert deliberately",
+        "paragraphs": [
+          "Convert a number to text before joining it with other text. Alternatively print can take several values separated by commas; it adds spaces between them."
+        ],
+        "code": "level = 3\nprint(\"Level \" + str(level))\nprint(\"Next\", level + 1)",
+        "output": "Level 3\nNext 4",
+        "explanation": "str makes the integer suitable for string concatenation; comma-separated print accepts mixed types."
+      }
+    ],
+    "visualizable": false
+  },
+  {
+    "id": "operators",
+    "title": "Calculate your next move",
+    "subtitle": "Arithmetic and order of operations.",
+    "objective": "Use arithmetic operators and parentheses to predict calculations.",
+    "minutes": 12,
+    "paragraphs": [
+      "Python has +, -, * and / for addition, subtraction, multiplication and division. / produces a float. // performs floor division; % gives the remainder. ** raises a value to a power.",
+      "Multiplication and division happen before addition and subtraction. Parentheses let you choose a different order: (2 + 3) * 4 is 20, whereas 2 + 3 * 4 is 14.",
+      "Use % to check divisibility: n % 2 == 0 asks if n is even. Never divide by zero. For negative numbers, // rounds toward negative infinity rather than simply dropping digits."
+    ],
+    "code": "coins = 17\nprint(coins // 5)\nprint(coins % 5)",
+    "output": "3\n2",
+    "walkthrough": [
+      "Three complete groups of five fit into 17.",
+      "Two coins remain after those groups."
+    ],
+    "tip": "Write a calculation on paper before running it. Parentheses make intent clearer even when they are optional.",
+    "questions": [
+      {
+        "prompt": "What is 2 + 3 * 4?",
+        "options": [
+          "20",
+          "14",
+          "24"
+        ],
+        "correct": 1,
+        "hint": "Multiply before adding.",
+        "explanation": "3 * 4 is 12, then add 2."
+      },
+      {
+        "prompt": "What is 13 % 5?",
+        "options": [
+          "2",
+          "3",
+          "5"
+        ],
+        "correct": 1,
+        "hint": "Find what remains after two groups of five.",
+        "explanation": "13 = 2 * 5 + 3, so the remainder is 3."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Plan a purchase",
+        "paragraphs": [
+          "Separate intermediate calculations into descriptive variables. This makes mistakes easier to find than one large expression."
+        ],
+        "code": "price = 4\nquantity = 3\ndiscount = 2\ntotal = price * quantity - discount\nprint(total)",
+        "output": "10",
+        "explanation": "First multiply price by quantity to get 12; then subtract the discount of 2."
+      }
+    ],
+    "visualizable": true
+  },
+  {
+    "id": "strings",
+    "title": "Work with words",
+    "subtitle": "Index, slice and format text.",
+    "objective": "Transform strings and build a readable message.",
+    "minutes": 12,
+    "paragraphs": [
+      "A string is an ordered sequence of characters. name[0] reads its first character, and name[-1] reads its last. Empty strings have no valid character index.",
+      "Slices such as name[0:3] include the start index and exclude the stop index. len(name) counts characters. .strip() removes whitespace at the ends; .upper() and .lower() change case.",
+      "Strings are immutable: methods produce a new string. Store the returned value if you want to keep it. An f-string puts expressions inside braces, for example f\"Hello {name}\"."
+    ],
+    "code": "name = \"  maya  \"\nclean = name.strip().title()\nprint(f\"Hello {clean}\")",
+    "output": "Hello Maya",
+    "walkthrough": [
+      "strip removes the surrounding spaces.",
+      "title capitalizes the name.",
+      "The f-string inserts the cleaned name into the greeting."
+    ],
+    "tip": "Text comparisons are case-sensitive. Normalize with strip and lower when capitalization should not matter.",
+    "questions": [
+      {
+        "prompt": "What does \"Python\"[0:2] produce?",
+        "options": [
+          "Py",
+          "Pyt",
+          "yt"
+        ],
+        "correct": 0,
+        "hint": "The stop index is excluded.",
+        "explanation": "Indices 0 and 1 are P and y."
+      },
+      {
+        "prompt": "Does text.upper() change text itself?",
+        "options": [
+          "Yes, always",
+          "No, it returns a new string",
+          "Only for short text"
+        ],
+        "correct": 1,
+        "hint": "Strings cannot be changed in place.",
+        "explanation": "Assign text = text.upper() to keep the returned string."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Read part of a message",
+        "paragraphs": [
+          "An index gives one character; a slice gives a string containing a range of characters. Slice bounds can extend beyond the end without an IndexError."
+        ],
+        "code": "word = \"Python\"\nprint(word[0])\nprint(word[1:4])\nprint(len(word))",
+        "output": "P\nyth\n6",
+        "explanation": "Index 0 is P; indices 1, 2 and 3 form yth. The whole word has six characters."
+      }
+    ],
+    "visualizable": false
+  },
+  {
+    "id": "conditions",
+    "title": "Choose your next move",
+    "subtitle": "Make decisions with if and else.",
+    "minutes": 10,
+    "objective": "Use a comparison to choose between two branches.",
+    "paragraphs": [
+      "A condition is a question with a True or False answer. Comparisons such as >= (at least), < (less than), and == (equal to) produce these Boolean values.",
+      "An if statement runs its indented block only when its condition is True. An optional else block runs when it is False. A colon starts each block; use four spaces to indent the statements inside.",
+      "Assignment uses =; comparison uses ==. Writing score == 10 asks a question, while score = 10 stores a value."
+    ],
+    "code": "coins = 8\nif coins >= 5:\n    print(\"Enter the castle\")\nelse:\n    print(\"Collect more coins\")",
+    "output": "Enter the castle",
+    "walkthrough": [
+      "coins is assigned 8.",
+      "8 >= 5 evaluates to True.",
+      "Python runs the if block and skips the else block."
+    ],
+    "tip": "Indentation is part of Python syntax. Keep the statements inside a block aligned.",
+    "questions": [
+      {
+        "prompt": "Which comparison checks whether lives equals 3?",
+        "options": [
+          "lives = 3",
+          "lives == 3",
+          "lives > 3"
+        ],
+        "correct": 1,
+        "hint": "Checking equality needs two equals signs.",
+        "explanation": "== compares values. A single = assigns a value, and > checks whether the left value is greater."
+      },
+      {
+        "prompt": "Which message appears?",
+        "code": "energy = 2\nif energy >= 5:\n    print(\"Go\")\nelse:\n    print(\"Rest\")",
+        "options": [
+          "Go",
+          "Go then Rest",
+          "Rest"
+        ],
+        "correct": 2,
+        "hint": "Is 2 at least 5?",
+        "explanation": "2 >= 5 is False, so only the else block runs and displays Rest."
+      }
+    ],
+    "sections": [
+      {
+        "title": "More than two outcomes",
+        "paragraphs": [
+          "elif checks another condition only when earlier conditions were False. and requires both comparisons to be True; or requires at least one."
+        ],
+        "code": "score = 75\nif score >= 90:\n    print(\"Gold\")\nelif score >= 60:\n    print(\"Silver\")\nelse:\n    print(\"Bronze\")",
+        "output": "Silver",
+        "explanation": "The first condition is False; the second is True, so the final else is skipped."
+      }
+    ],
+    "visualizable": true
+  },
+  {
+    "id": "loops",
+    "title": "Repeat without repeating yourself",
+    "subtitle": "Let a for loop do the repetition.",
+    "minutes": 10,
+    "objective": "Predict values produced by range() and count loop iterations.",
+    "paragraphs": [
+      "A loop repeats a block of code. A for loop takes each item from a sequence, assigns it to the loop variable, and runs the indented block once for that item.",
+      "range(3) produces 0, 1, and 2. It starts at zero and stops before 3. range(1, 4) produces 1, 2, and 3: the stop value is still excluded.",
+      "A running total is called an accumulator. Initialize it before the loop, then update it inside. A statement after the loop (without indentation) runs once after repetition finishes."
+    ],
+    "code": "total = 0\nfor number in range(1, 4):\n    total = total + number\nprint(total)",
+    "output": "6",
+    "walkthrough": [
+      "total starts at 0.",
+      "number takes the values 1, 2, and 3. total changes to 1, then 3, then 6.",
+      "print is outside the loop, so it displays the final total once."
+    ],
+    "tip": "When predicting a loop, write down each loop-variable value before adding up the result.",
+    "questions": [
+      {
+        "prompt": "Which values does range(3) produce?",
+        "options": [
+          "1, 2, 3",
+          "0, 1, 2, 3",
+          "0, 1, 2"
+        ],
+        "correct": 2,
+        "hint": "Start at zero; stop before the argument.",
+        "explanation": "range(3) yields 0, 1, 2. There are three values and the stop value 3 is excluded."
+      },
+      {
+        "prompt": "What is the final output?",
+        "code": "total = 0\nfor n in range(1, 3):\n    total = total + n\nprint(total)",
+        "options": [
+          "3",
+          "6",
+          "2"
+        ],
+        "correct": 0,
+        "hint": "range(1, 3) contains 1 and 2 only.",
+        "explanation": "The total becomes 0 + 1 = 1, then 1 + 2 = 3. The print after the loop displays 3 once."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Change the step",
+        "paragraphs": [
+          "range(start, stop, step) moves by step each time and still excludes stop. Use a negative step to count down."
+        ],
+        "code": "for count in range(3, 0, -1):\n    print(count)",
+        "output": "3\n2\n1",
+        "explanation": "The sequence decreases by one and ends before zero."
+      }
+    ],
+    "visualizable": true
+  },
+  {
+    "id": "while-loops",
+    "title": "Repeat until a goal",
+    "subtitle": "Use while loops with a stopping rule.",
+    "objective": "Build a terminating while loop and explain its changing condition.",
+    "minutes": 12,
+    "paragraphs": [
+      "A while loop checks its condition before each repetition. If the condition is already False, its body runs zero times. Unlike a for loop over a fixed range, it repeats until a condition changes.",
+      "Initialize the control variable before the loop, use it in the condition, and update it inside the body. Forgetting the update can cause an infinite loop. Our runner stops programs that exceed its time limit.",
+      "break ends the nearest loop immediately. continue skips the rest of the current iteration and checks the loop again. Make sure an update cannot be skipped accidentally by continue."
+    ],
+    "code": "energy = 3\nwhile energy > 0:\n    print(energy)\n    energy = energy - 1\nprint(\"Rest\")",
+    "output": "3\n2\n1\nRest",
+    "walkthrough": [
+      "The condition starts True for 3.",
+      "Each iteration prints the current energy and subtracts one.",
+      "At zero the condition is False, so the loop ends."
+    ],
+    "tip": "Visualize a small while loop to watch its condition and changing values. Keep a stopping rule: traces stop after 60 steps. Use normal Run for examples with break or continue.",
+    "questions": [
+      {
+        "prompt": "When is a while condition checked?",
+        "options": [
+          "Only after the body",
+          "Before each iteration",
+          "Only once"
+        ],
+        "correct": 1,
+        "hint": "It can run zero times.",
+        "explanation": "Python checks before entering and again before every repetition."
+      },
+      {
+        "prompt": "Which missing step often causes an infinite loop?",
+        "options": [
+          "An update to the control value",
+          "A print statement",
+          "A comment"
+        ],
+        "correct": 0,
+        "hint": "The condition must eventually change.",
+        "explanation": "If the control value never changes, a True condition may stay True forever."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Stop at the first match",
+        "paragraphs": [
+          "break is useful when a search has succeeded. Keep the update on the path that continues searching."
+        ],
+        "code": "number = 1\nwhile number <= 5:\n    if number == 3:\n        break\n    print(number)\n    number += 1",
+        "output": "1\n2",
+        "explanation": "The loop exits at 3 before printing it; values 4 and 5 are never visited."
+      }
+    ],
+    "visualizable": true
+  },
+  {
+    "id": "functions",
+    "title": "Build your own ability",
+    "subtitle": "Package reusable logic in a function.",
+    "minutes": 12,
+    "objective": "Distinguish defining, calling, and returning from a function.",
+    "paragraphs": [
+      "A function is a named piece of reusable code. Define it with def, a function name, parentheses, and a colon. The indented body runs when you call the function, not when you define it.",
+      "A parameter is a name used inside the definition. An argument is a value you supply when calling the function. In add_bonus(10), 10 is the argument.",
+      "return sends a result back to the caller. print displays information; it does not replace return. A function without an explicit return value returns None."
+    ],
+    "code": "def add_bonus(points):\n    return points + 5\n\nscore = add_bonus(10)\nprint(score)",
+    "output": "15",
+    "walkthrough": [
+      "Python defines add_bonus; its body has not run yet.",
+      "The call add_bonus(10) gives points the value 10 and returns 15.",
+      "The returned value is stored in score and displayed."
+    ],
+    "tip": "Read a function call as “do this task with these inputs, then give me the result.”",
+    "questions": [
+      {
+        "prompt": "What sends a computed value back to the caller?",
+        "options": [
+          "print",
+          "return",
+          "def"
+        ],
+        "correct": 1,
+        "hint": "Displaying a result and passing it back are different jobs.",
+        "explanation": "return passes a value back to the caller. print displays it; def creates a function definition."
+      },
+      {
+        "prompt": "What does this program display?",
+        "code": "def double(n):\n    return n * 2\n\nprint(double(4))",
+        "options": [
+          "4",
+          "None",
+          "8"
+        ],
+        "correct": 2,
+        "hint": "The argument 4 becomes the value of n.",
+        "explanation": "double(4) computes 4 * 2 and returns 8. The surrounding print displays that value."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Keep results separate from display",
+        "paragraphs": [
+          "A return value can be stored and reused. Local parameter names belong to the function call; passing a number does not change the variable in the caller."
+        ],
+        "code": "def add(a, b):\n    return a + b\n\nanswer = add(2, 3)\nprint(answer * 2)",
+        "output": "10",
+        "explanation": "add returns 5; the caller doubles it before displaying."
+      }
+    ],
+    "visualizable": false
+  },
+  {
+    "id": "lists",
+    "title": "Pack your inventory",
+    "subtitle": "Keep an ordered collection of values.",
+    "minutes": 10,
+    "objective": "Access an item by index and append a new item to a list.",
+    "paragraphs": [
+      "A list stores an ordered collection of items in square brackets. Items are separated by commas, and a list can grow or change while your program runs.",
+      "Python list positions (indices) start at zero. inventory[0] is the first item and inventory[1] is the second. An index outside the available positions causes an IndexError.",
+      "append adds one item to the end of a list. len tells you how many items it contains. You can also use a for loop to visit each item directly."
+    ],
+    "code": "inventory = [\"map\", \"key\"]\ninventory.append(\"potion\")\nprint(inventory[0])\nprint(len(inventory))",
+    "output": "map\n3",
+    "walkthrough": [
+      "The list starts with map at index 0 and key at index 1.",
+      "append adds potion at index 2.",
+      "The first item is map, and the list length is now 3."
+    ],
+    "tip": "The last valid non-negative index is len(your_list) - 1, because counting starts at zero.",
+    "questions": [
+      {
+        "prompt": "What is items[1]?",
+        "code": "items = [\"map\", \"key\", \"potion\"]",
+        "options": [
+          "map",
+          "key",
+          "potion"
+        ],
+        "correct": 1,
+        "hint": "Index 0 is the first item.",
+        "explanation": "Index 1 refers to the second item, key. map is at index 0 and potion is at index 2."
+      },
+      {
+        "prompt": "What does this program display?",
+        "code": "items = [\"map\"]\nitems.append(\"key\")\nprint(len(items))",
+        "options": [
+          "1",
+          "key",
+          "2"
+        ],
+        "correct": 2,
+        "hint": "Count the items after appending the key.",
+        "explanation": "append adds key to the existing list, leaving two items. len(items) returns 2."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Visit and update a collection",
+        "paragraphs": [
+          "Use a for loop to read every item. Index assignment replaces an item. append returns None, so do not assign its result back to your list."
+        ],
+        "code": "items = [\"map\", \"key\"]\nitems[0] = \"compass\"\nfor item in items:\n    print(item)",
+        "output": "compass\nkey",
+        "explanation": "Replace the first entry, then visit both items in order."
+      }
+    ],
+    "visualizable": false
+  },
+  {
+    "id": "dictionaries",
+    "title": "Look up information",
+    "subtitle": "Store values under meaningful keys.",
+    "objective": "Read, add and update dictionary entries.",
+    "minutes": 12,
+    "paragraphs": [
+      "A dictionary maps unique keys to values. Write key: value pairs inside braces, for example {\"name\": \"Maya\", \"level\": 2}. Keys are usually strings in these lessons.",
+      "player[\"level\"] reads a value, while player[\"level\"] = 3 updates it. A missing key accessed with brackets raises KeyError. player.get(\"coins\", 0) supplies a default when the key is missing.",
+      "Use key in player to test whether a key exists. len(player) counts key-value pairs. A for loop over a dictionary visits keys; .items() supplies each key and its value together."
+    ],
+    "code": "player = {\"name\": \"Maya\", \"level\": 2}\nplayer[\"level\"] = player[\"level\"] + 1\nprint(player[\"name\"])\nprint(player[\"level\"])",
+    "output": "Maya\n3",
+    "walkthrough": [
+      "Create two named entries.",
+      "Read level, add one and replace that value.",
+      "Read each value by its key."
+    ],
+    "tip": "A dictionary uses keys for lookup; a list uses numeric positions. Choose the structure that matches your data.",
+    "questions": [
+      {
+        "prompt": "What does len({\"a\": 1, \"b\": 2}) return?",
+        "options": [
+          "1",
+          "2",
+          "3"
+        ],
+        "correct": 1,
+        "hint": "Count entries, not all keys and values separately.",
+        "explanation": "There are two key-value pairs."
+      },
+      {
+        "prompt": "Which safely reads a missing coins key with default 0?",
+        "options": [
+          "player[\"coins\"]",
+          "player.get(\"coins\", 0)",
+          "player.coins"
+        ],
+        "correct": 1,
+        "hint": "Use a method that accepts a default.",
+        "explanation": "get returns the supplied default if the key is absent."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Walk through a record",
+        "paragraphs": [
+          "items() gives pairs that can be unpacked into two loop variables. Updating a value preserves its existing key."
+        ],
+        "code": "bag = {\"keys\": 2, \"maps\": 1}\nfor item, count in bag.items():\n    print(item, count)",
+        "output": "keys 2\nmaps 1",
+        "explanation": "Each iteration gets one key and its value. Dictionaries preserve insertion order."
+      }
+    ],
+    "visualizable": false
+  },
+  {
+    "id": "project",
+    "title": "Build a quest summary",
+    "subtitle": "Combine your Python foundations.",
+    "objective": "Break a small problem into data, processing and presentation.",
+    "minutes": 12,
+    "paragraphs": [
+      "A small project combines concepts instead of introducing every feature at once. Decide what data you have, what calculation you need and what output will explain the result.",
+      "Separate the calculation into a function. Use a list for repeated values, a loop to combine them and a condition to choose a message. Test with normal values, zero and a boundary case.",
+      "Debug one assumption at a time. First inspect the input, then the intermediate values, then the final message. Passing a few tests increases confidence but does not prove every possible input works."
+    ],
+    "code": "def total_points(scores):\n    total = 0\n    for score in scores:\n        total += score\n    return total\n\nscores = [3, 5, 2]\npoints = total_points(scores)\nif points >= 10:\n    print(\"Quest complete\")\nelse:\n    print(\"Keep exploring\")",
+    "output": "Quest complete",
+    "walkthrough": [
+      "Define a reusable total calculation.",
+      "The three scores sum to 10.",
+      "The boundary value 10 satisfies >= 10."
+    ],
+    "tip": "This is an introductory foundation. Next topics include exceptions, files, modules, testing, classes and larger projects.",
+    "questions": [
+      {
+        "prompt": "Which input tests an important boundary for points >= 10?",
+        "options": [
+          "10",
+          "99",
+          "1000"
+        ],
+        "correct": 0,
+        "hint": "Test the exact threshold.",
+        "explanation": "10 checks equality, where >= and > behave differently."
+      },
+      {
+        "prompt": "Why separate calculation into a function?",
+        "options": [
+          "To prevent all errors",
+          "To reuse and test it independently",
+          "To avoid all variables"
+        ],
+        "correct": 1,
+        "hint": "Give one piece of code one clear job.",
+        "explanation": "A function can be called with several inputs and checked separately."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Plan before coding",
+        "paragraphs": [
+          "Write the rules in plain language: sum scores, compare with a target, then display a result. Try an empty list and values just below and at the target."
+        ],
+        "code": "scores = []\ntotal = 0\nfor score in scores:\n    total += score\nprint(total)",
+        "output": "0",
+        "explanation": "An empty list causes zero iterations. Initializing the accumulator to 0 gives a useful result."
+      }
+    ],
+    "visualizable": false
+  }
+]

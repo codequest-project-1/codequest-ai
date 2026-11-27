@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from .accounts import origin_check
 from .challenges import get_challenge
 from .course import COURSE
+from .deployment import require_online_account
 
 router = APIRouter(prefix='/api/tutor', tags=['AI tutor'])
 slots = asyncio.Semaphore(2)
@@ -182,7 +183,7 @@ def status(response: Response):
     return {'configured': bool(os.getenv('GROQ_API_KEY','').strip()), 'provider':'Groq', 'model':os.getenv('GROQ_MODEL','openai/gpt-oss-20b')}
 
 
-@router.post('/hint', dependencies=[Depends(origin_check)])
+@router.post('/hint', dependencies=[Depends(origin_check), Depends(require_online_account)])
 async def hint(body: TutorRequest, request: Request, response: Response):
     global cooldown_until
     challenge = get_challenge(body.challenge_id)

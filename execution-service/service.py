@@ -40,7 +40,10 @@ async def docker(*args, timeout=4):
 
 
 def command(name):
-    return ["docker", "run", "--rm", "--pull=never", "-i", "--name", name,
+    runtime = os.getenv('RUNNER_RUNTIME', '')
+    if runtime not in {'', 'runsc'} or (os.getenv('APP_ENV') == 'production' and runtime != 'runsc'):
+        raise HTTPException(503, {'code':'runtime_missing','message':'The required sandbox runtime is not configured'})
+    return ["docker", "run", *(['--runtime=runsc'] if runtime else []), "--rm", "--pull=never", "-i", "--name", name,
             "--network=none", "--read-only", "--cap-drop=ALL",
             "--security-opt=no-new-privileges", "--user=10001:10001",
             "--memory=128m", "--memory-swap=128m", "--cpus=0.5", "--pids-limit=32",
@@ -67,10 +70,15 @@ async def docker_ready():
         code, _, _ = await docker('info', '--format', '{{.OSType}}')
         if code:
             raise HTTPException(503, {'code':'docker_offline','message':'Docker engine is not ready'})
+        command('codequest-readiness-check')  # Validate the configured runtime without launching code.
+        if os.getenv('RUNNER_RUNTIME') == 'runsc':
+            code, runtimes, _ = await docker('info', '--format', '{{json .Runtimes}}')
+            if code or 'runsc' not in json.loads(runtimes):
+                raise HTTPException(503, {'code':'runtime_missing','message':'Install the required sandbox runtime first'})
         code, _, _ = await docker('image', 'inspect', IMAGE)
         if code:
             raise HTTPException(503, {'code':'image_missing','message':'Build the execution image first'})
-    except (OSError, asyncio.TimeoutError) as exc:
+    except (OSError, ValueError, TypeError, asyncio.TimeoutError) as exc:
         raise HTTPException(503, {'code':'docker_offline','message':'Docker engine is not ready'}) from exc
 
 

@@ -32,3 +32,5 @@ Thumbs.db
 
 # Keep the machine-specific project journal local; share its clean template.
 PROJECT_MEMORY.md
+deploy/*.env
+deploy/secrets/

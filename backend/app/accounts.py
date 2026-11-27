@@ -60,7 +60,7 @@ def connect():
 
 
 def origin_check(request: Request):
-    allowed = {'http://localhost:5173', 'http://127.0.0.1:5173'}
+    allowed = set() if os.getenv('APP_ENV') == 'production' else {'http://localhost:5173', 'http://127.0.0.1:5173'}
     if os.getenv('APP_ORIGIN'):
         allowed.add(os.environ['APP_ORIGIN'])
     if request.headers.get('origin') not in allowed:

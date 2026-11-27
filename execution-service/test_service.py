@@ -11,6 +11,18 @@ class WorkerTests(unittest.TestCase):
     def setUp(self):
         service.pending_cleanup.clear()
 
+    def test_online_mode_requires_gvisor_without_fallback(self):
+        from fastapi import HTTPException
+        with patch.dict(os.environ, {'APP_ENV':'production', 'RUNNER_RUNTIME':''}), self.assertRaises(HTTPException):
+            service.command('codequest-test')
+        with patch.dict(os.environ, {'APP_ENV':'production', 'RUNNER_RUNTIME':'runsc'}):
+            self.assertIn('--runtime=runsc', service.command('codequest-test'))
+            with patch('service.shutil.which',return_value='docker'), patch('service.docker',new_callable=AsyncMock,side_effect=[(0,b'linux',b''),(0,b'{"runc":{}}',b'')]):
+                with patch.dict(os.environ, {'RUNNER_TOKEN':TOKEN}), TestClient(service.app) as client:
+                    response=client.post('/run',headers={'Authorization':'Bearer '+TOKEN},json={'code':'print(1)'})
+                    self.assertEqual(response.status_code,503)
+                    self.assertEqual(response.json()['detail']['code'],'runtime_missing')
+
     def test_cleanup_failure_blocks_safely_without_invalidating_auth_and_can_recover(self):
         name='codequest-local-regression-test'
         service.pending_cleanup.add(name)

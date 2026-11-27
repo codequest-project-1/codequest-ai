@@ -40,6 +40,8 @@ For team setup, feature branches and pull requests, see [CONTRIBUTING.md](CONTRI
 
 ## Run locally
 
+For the separate online setup, see [deployment instructions](docs/DEPLOYMENT.md). It uses HTTPS, persistent account storage and a dedicated private gVisor/Docker execution host; a static website upload alone does not provide the coding features.
+
 ### Frontend
 
 ```powershell

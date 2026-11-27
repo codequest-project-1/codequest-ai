@@ -4,12 +4,13 @@ import urllib.error
 import urllib.request
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from .challenges import CHALLENGES, TESTS, get_challenge, get_tests
 from .solutions import SOLUTIONS
 from .engagement import actor, record_help, record_check
+from .deployment import execution_access, production, require_online_account, runner_url
 
 router = APIRouter(prefix="/api/practice", tags=["practice"])
 
@@ -26,18 +27,25 @@ class RunResult(BaseModel):
     exit_code: int | None = None
 
 
+class NoWorkerRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, file, code, message, headers, new_url):
+        return None
+
+
 def runner_call(path: str, payload: dict | None = None):
     token = os.getenv("RUNNER_TOKEN")
     if not token:
         raise HTTPException(503, "Execution setup required: configure the separate Docker runner. See docs/EXECUTION.md.")
-    # Fixed loopback address: clients cannot choose a URL or access arbitrary services.
+    # Only trusted server configuration can select the private worker.
     request = urllib.request.Request(
-        "http://127.0.0.1:8001" + path,
+        runner_url() + path,
         data=json.dumps(payload).encode() if payload is not None else None,
         headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        # Production never follows redirects carrying the worker credential.
+        open_request = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoWorkerRedirect()).open if production() else urllib.request.urlopen
+        with open_request(request, timeout=30) as response:
             return json.loads(response.read(400000))
     except urllib.error.HTTPError as exc:
         try:
@@ -55,10 +63,14 @@ def runner_call(path: str, payload: dict | None = None):
                 'docker_offline':'Docker is not ready. Open Docker Desktop, wait for Engine running, then try again.',
                 'image_missing':'The Python runner image is missing. Build it with docker build -t codequest-python:phase5 ./execution-service.',
                 'cleanup_pending':'Docker cleanup is still pending. Wait for Docker to recover and retry; restart the project services if it persists.',
+                'runtime_missing':'The online sandbox runtime is not ready. The administrator needs to check the private execution server.',
             }.get(error_code, 'The execution worker could not complete the request. Check Docker Desktop and restart the project services if needed.')
+        if production() and exc.code != 429:
+            message = 'Online execution is temporarily unavailable. Try again shortly or contact the project team.'
         raise HTTPException(429 if exc.code == 429 else 503, message) from exc
     except (OSError, ValueError) as exc:
-        raise HTTPException(503, "Execution worker is offline. Start it using docs/EXECUTION.md.") from exc
+        message = 'Online execution is temporarily unavailable. Try again shortly or contact the project team.' if production() else 'Execution worker is offline. Start it using docs/EXECUTION.md.'
+        raise HTTPException(503, message) from exc
 
 
 @router.get("/challenges")
@@ -66,7 +78,7 @@ def challenges():
     return CHALLENGES
 
 
-@router.get('/status')
+@router.get('/status', dependencies=[Depends(require_online_account)])
 def execution_status():
     return runner_call('/health')
 
@@ -102,7 +114,7 @@ def written_help(challenge_id: str, request: Request):
     return {'status':'recorded'}
 
 
-@router.post("/run")
+@router.post("/run", dependencies=[Depends(execution_access)])
 def run(submission: Submission):
     challenge = get_challenge(submission.challenge_id)
     if not challenge:
@@ -124,7 +136,7 @@ class CaseResult(BaseModel):
     passed: bool
 
 
-@router.post('/check')
+@router.post('/check', dependencies=[Depends(execution_access)])
 def check(submission: Submission, request: Request):
     if get_challenge(submission.challenge_id) is None:
         raise HTTPException(404, 'The weekly quest changed. Reload to open the current quest.' if submission.challenge_id.startswith('weekly-') else 'Unknown challenge')

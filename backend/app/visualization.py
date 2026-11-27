@@ -1,7 +1,8 @@
 from typing import Literal
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, ValidationError
 from .practice import runner_call
+from .deployment import execution_access
 
 router = APIRouter(prefix='/api/practice', tags=['visualization'])
 
@@ -26,7 +27,7 @@ class Trace(BaseModel):
     error: str = Field(max_length=2000)
 
 
-@router.post('/trace')
+@router.post('/trace', dependencies=[Depends(execution_access)])
 def trace(body: TraceRequest):
     result = runner_call('/run', {'code':body.code, 'trace':True})
     if result.get('status') != 'ok':

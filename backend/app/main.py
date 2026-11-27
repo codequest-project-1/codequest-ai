@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parents[1] / '.env', override=False)
 
@@ -12,16 +13,18 @@ from .engagement import router as engagement_router
 from fastapi.exceptions import RequestValidationError
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.responses import JSONResponse
+from .deployment import BodyLimitMiddleware, mount_frontend
 
 app = FastAPI(
     title="CodeQuest AI API",
     version="0.5.0",
     description="Learning API. Student code is forwarded only to a separate isolated runner.",
 )
+app.add_middleware(BodyLimitMiddleware)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[os.environ.get('APP_ORIGIN', '')] if os.getenv('APP_ENV') == 'production' else ["http://localhost:5173", "http://127.0.0.1:5173"],
     allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type", "X-CodeQuest-Owner"],
@@ -60,3 +63,6 @@ async def account_cache_control(request, call_next):
 def health_check() -> dict[str, str]:
     """Return service status. Keep this service separate from future code execution."""
     return {"status": "ok", "phase": "5", "message": "Learning API is ready."}
+
+
+mount_frontend(app)

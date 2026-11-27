@@ -6,7 +6,7 @@ Use your own GitHub account. An organization owner can invite teammates through 
 
 1. Clone the repository and copy `PROJECT_MEMORY.example.md` to `PROJECT_MEMORY.md`.
 2. Install the frontend dependencies with `npm ci` inside `frontend/`.
-3. Create separate `.venv` environments inside `backend/` and `execution-service/`, then install each folder's `requirements-dev.txt` with that environment's Python.
+3. Use Python 3.11 or newer (deployment uses 3.13). Create separate `.venv` environments inside `backend/` and `execution-service/`, then install each folder's `requirements-dev.txt` with that environment's Python.
 4. Follow `docs/EXECUTION.md` to build `codequest-python:phase5`. Start Docker Desktop, then run `python scripts/start_execution.py` from the project root.
 5. Start `npm run dev` inside `frontend/` in a second terminal. Optional AI setup is in `docs/TUTOR.md`.
 

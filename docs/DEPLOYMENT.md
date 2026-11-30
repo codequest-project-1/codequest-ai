@@ -2,6 +2,14 @@
 
 Status: deployment preparation. A provider account, Linux hosts and public hostname must be selected before a live URL can be verified. Publishing these files alone does not deploy the application.
 
+User decision (2026-12-01): **free hosting only**. Do not upgrade an account, purchase a domain or substitute paid resources covered only by temporary trial credits.
+
+## Free hosting candidate
+
+Oracle Cloud Always Free currently allows two Ampere A1 VMs sharing a total of 2 OCPUs / 12 GB RAM and 200 GB of combined boot/block storage. A candidate allocation is one 1-OCPU / 6-GB web VM and one 1-OCPU / 6-GB runner VM, each with a 50-GB boot volume. Check existing tenancy usage and the actual Always Free eligibility before provisioning; these are aggregate account limits. Availability is not guaranteed, and idle instances can be reclaimed. See [Oracle's current resource limits](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm).
+
+Oracle signup requires card verification and can place a temporary bank authorization hold. The user must complete identity, card and account setup privately; never collect those details in chat or project files. See [Oracle's signup FAQ](https://www.oracle.com/cloud/free/faq/). Account readiness remains pending; no cloud resources have been created. If card verification is unsuitable or free capacity is unavailable, revisit hosting options without weakening the execution boundary or silently deploying a frontend with broken coding features.
+
 Runtime: Python 3.13 in the images; local development requires Python 3.11+. FastAPI 0.165.0, Starlette 1.10.0 and Uvicorn 0.54.0 are pinned in both services. This replaces the old Starlette 0.41.3 stack, including its [known file-response range denial-of-service issue](https://github.com/Kludex/starlette/security/advisories/GHSA-7f5h-v6xp-fcq8). Version updates and the checks below do not constitute a full security audit.
 
 ## Layout

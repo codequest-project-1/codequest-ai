@@ -18,6 +18,29 @@ Check `/api/health` on both hosts; the Vercel URL must return API JSON rather th
 
 Only configure `RUNNER_URL` and the matching private `RUNNER_TOKEN` after a separate eligible host has verified Docker/gVisor isolation. Until then execution fails closed; written teaching, accounts and configured AI tutoring can still work. Free Render services can sleep, so allow startup time when checking the API.
 
+## Separate HTTPS runner for Render
+
+The private-network worker profile alone cannot connect Render to a VM on another provider. Use the optional HTTPS overlay on a dedicated eligible Linux host with verified Docker and gVisor. It adds a Caddy TLS proxy, limits request bodies to 128 KB and forwards only `/health` and `/run`; both routes still require the existing worker token. The underlying HTTP worker is forced to loopback. No host database, Groq key or learner-container restrictions change.
+
+Prerequisites: server access, a free eligible VM allocation, Docker Compose 2.24.4+ (for `!override`), installed `runsc`, and an existing/free DNS hostname resolving to the runner host. Provider availability and free capacity must be checked in the actual account before provisioning. Do not buy a domain or use temporary paid credits. Do not point the runner hostname at the Vercel or Render web service.
+
+After verifying the host and its firewall, clone this repo there, build `codequest-python:phase5` from `execution-service/Dockerfile`, then prepare the existing secret and new hostname configuration:
+
+```bash
+python3 deploy/init_secrets.py
+cp deploy/worker.https.env.example deploy/worker.https.env
+```
+
+Edit `RUNNER_HOSTNAME` to the actual DNS hostname. Allow inbound TCP 80/443 for certificate issuance and HTTPS, and restrict SSH to administrators. Do not open TCP 8001 or the Docker daemon publicly. Start from the repository root:
+
+```bash
+docker compose --env-file deploy/worker.https.env -f deploy/compose.worker.yml -f deploy/compose.worker.https.yml up -d --build
+```
+
+Caddy needs a valid hostname and working DNS/network access to obtain its public TLS certificate. Preserve its named certificate volumes on updates. Before connecting Render, verify an authenticated HTTPS health request and real code/isolation/cleanup tests on this exact gVisor host, and verify that unauthenticated requests cannot execute code. A local configuration check is not evidence that this remote runtime works.
+
+Privately transfer only the generated `deploy/secrets/runner_token` value into the existing Render service's `RUNNER_TOKEN` environment variable, and set `RUNNER_URL=https://<actual-runner-hostname>:443`. The explicit port is required by the current API validator. Redeploy Render and verify signed-in Run, Check and Trace through the Vercel site. Never paste the token into chat, Git, browser/frontend variables or terminal logs. This profile is preparation only until a real host is configured and verified.
+
 ## Alternative VM hosting candidate
 
 Oracle Cloud Always Free currently allows two Ampere A1 VMs sharing a total of 2 OCPUs / 12 GB RAM and 200 GB of combined boot/block storage. A candidate allocation is one 1-OCPU / 6-GB web VM and one 1-OCPU / 6-GB runner VM, each with a 50-GB boot volume. Check existing tenancy usage and the actual Always Free eligibility before provisioning; these are aggregate account limits. Availability is not guaranteed, and idle instances can be reclaimed. See [Oracle's current resource limits](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm).

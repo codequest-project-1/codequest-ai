@@ -1,0 +1,23 @@
+https://{$RUNNER_HOSTNAME} {
+    request_body {
+        max_size 128KB
+    }
+    header {
+        -Server
+        Cache-Control no-store
+        X-Content-Type-Options nosniff
+        Strict-Transport-Security "max-age=604800"
+    }
+    # Both allowed routes still require the worker's bearer token.
+    @worker path /health /run
+    handle @worker {
+        reverse_proxy runner:8001 {
+            transport http {
+                response_header_timeout 30s
+            }
+        }
+    }
+    handle {
+        respond "Not found" 404
+    }
+}

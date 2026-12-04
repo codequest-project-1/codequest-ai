@@ -1,10 +1,12 @@
 # Deploying CodeQuest AI
 
-Status: deployment preparation. A provider account, Linux hosts and public hostname must be selected before a live URL can be verified. Publishing these files alone does not deploy the application.
+Status: deployment preparation. The requested split-host route is Vercel for the frontend, Render for FastAPI and Neon for PostgreSQL. The backend now supports Neon; private connection settings and validation are described in [NEON.md](NEON.md). A same-origin `/api` proxy and a verified separate Docker/gVisor execution host are still needed for that route. No live deployment is established by publishing these files.
 
 User decision (2026-12-01): **free hosting only**. Do not upgrade an account, purchase a domain or substitute paid resources covered only by temporary trial credits.
 
-## Free hosting candidate
+The Compose instructions below describe the alternative two-VM layout; they do not provision a Render service or Vercel project. On Render use `APP_ENV=production`, set private database variables through its Environment settings and restart/redeploy the service. Do not upload an `.env` file to Git.
+
+## Alternative VM hosting candidate
 
 Oracle Cloud Always Free currently allows two Ampere A1 VMs sharing a total of 2 OCPUs / 12 GB RAM and 200 GB of combined boot/block storage. A candidate allocation is one 1-OCPU / 6-GB web VM and one 1-OCPU / 6-GB runner VM, each with a 50-GB boot volume. Check existing tenancy usage and the actual Always Free eligibility before provisioning; these are aggregate account limits. Availability is not guaranteed, and idle instances can be reclaimed. See [Oracle's current resource limits](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm).
 
@@ -80,7 +82,7 @@ Before announcing the URL, verify valid HTTPS, signup/signin/signout, display-na
 - `APP_ENV=production` requires signed-in accounts for Run, Check, Trace and AI. Guest lessons, quizzes, authored hints and references remain available; local development keeps existing guest execution behavior.
 - Only the exact configured HTTPS origin may make authenticated writes. Cookies are Secure, HTTP-only and SameSite=Strict. The provided proxy replaces client IP forwarding headers; the API is reachable only through this proxy.
 - Request bodies are capped at 128 KiB before JSON parsing. Existing 12,000-character source and Docker CPU/memory/time/output limits remain intact.
-- Execution requests are counted durably in SQLite: 12/minute and 200/UTC day per account, 30/minute per client IP, 60/minute and 1,000/UTC day for the instance. Rejected or unavailable-worker attempts can consume a slot. These technical quota days are separate from IST learning streaks. `Retry-After` indicates the remaining cooldown.
+- Execution requests are counted durably in the configured account database (SQLite or PostgreSQL): 12/minute and 200/UTC day per account, 30/minute per client IP, 60/minute and 1,000/UTC day for the instance. Rejected or unavailable-worker attempts can consume a slot. These technical quota days are separate from IST learning streaks. `Retry-After` indicates the remaining cooldown.
 - Run/Check/Trace share quotas. Run does not award XP. AI retains its existing 6/minute/client and 100/day provider-attempt limit and requires an online session; its counters are process-local. Keep one API process until shared account/AI throttles are implemented.
 - Startup requires a private token, exact HTTPS site origin, secure cookies and the configured sandbox runtime. Missing Docker/image/runtime or failed cleanup fails closed. No learner code runs in FastAPI, the worker's Python process or the host shell.
 
@@ -88,7 +90,7 @@ Before announcing the URL, verify valid HTTPS, signup/signin/signout, display-na
 
 The deployed site starts with a **new database**. Existing local account data remains untouched and is not uploaded automatically. Migrate it only under a separate explicit decision, through a private transfer with backups; never through Git.
 
-Back up SQLite using its online backup API or while the API is stopped, encrypt the backup and test restoration. The named database volume survives container replacement. Never use `docker compose down -v` on the live site: that removes its persisted data. Back up Caddy's certificate volume as operational state too; it is not source material.
+For SQLite, back up using its online backup API or while the API is stopped, encrypt the backup and test restoration. The named database volume survives container replacement. Never use `docker compose down -v` on the live site: that removes its persisted data. For Neon, accounts live in the configured remote database rather than that volume; arrange private backups/restoration for the selected account and plan. Back up Caddy's certificate volume as operational state too; it is not source material.
 
 For updates, record the current commit, back up the database, pull the reviewed commit and rerun the appropriate Compose `up -d --build`. Preserve both ignored env files and secret files. Verify the live checks again. Roll back source to the recorded commit only after checking database-schema compatibility; do not reset a live database to undo a code change.
 

@@ -1,19 +1,17 @@
-"""Local SQLite accounts. Never store passwords or raw session tokens."""
+"""Durable accounts. Never store passwords or raw session tokens."""
 import hashlib
 import hmac
 import json
 import os
-from pathlib import Path
 import re
 import secrets
-import sqlite3
 import threading
 import time
-from contextlib import contextmanager
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from .rewards import ANSWERS, complete, rewards, unlocked
+from .storage import connect, IntegrityError
 
 router = APIRouter(prefix='/api/auth', tags=['accounts'])
 COOKIE = 'codequest_session'
@@ -21,42 +19,6 @@ LIFETIME = 7 * 86400
 LESSONS = set(ANSWERS)
 attempts: dict[str, list[float]] = {}
 attempt_lock = threading.Lock()
-
-
-@contextmanager
-def connect():
-    path = Path(os.getenv('ACCOUNTS_DB', str(Path(__file__).resolve().parents[1] / 'data/accounts.sqlite3')))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(path, timeout=10)
-    db.row_factory = sqlite3.Row
-    db.execute('PRAGMA foreign_keys=ON')
-    db.executescript('''
-        CREATE TABLE IF NOT EXISTS users (
-          id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,
-          salt TEXT NOT NULL, password_hash TEXT NOT NULL, progress TEXT NOT NULL DEFAULT '{}');
-        CREATE TABLE IF NOT EXISTS sessions (
-          token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), expires REAL NOT NULL);
-        CREATE TABLE IF NOT EXISTS drafts (
-          user_id TEXT NOT NULL REFERENCES users(id), challenge_id TEXT NOT NULL,
-          code TEXT NOT NULL, updated_at REAL NOT NULL,
-          PRIMARY KEY(user_id, challenge_id));
-        CREATE TABLE IF NOT EXISTS coding_progress (
-          user_id TEXT NOT NULL REFERENCES users(id), challenge_id TEXT NOT NULL,
-          help_level INTEGER NOT NULL DEFAULT 0, xp INTEGER NOT NULL DEFAULT 0,
-          solve_mode TEXT, completed_on TEXT, checks INTEGER NOT NULL DEFAULT 0,
-          PRIMARY KEY(user_id, challenge_id));
-        CREATE TABLE IF NOT EXISTS learning_activity (
-          user_id TEXT NOT NULL REFERENCES users(id), activity_key TEXT NOT NULL,
-          day TEXT NOT NULL, PRIMARY KEY(user_id, activity_key));
-        CREATE TABLE IF NOT EXISTS public_profiles (
-          user_id TEXT PRIMARY KEY REFERENCES users(id), alias TEXT NOT NULL DEFAULT '',
-          visible INTEGER NOT NULL DEFAULT 1);
-    ''')
-    try:
-        with db:
-            yield db
-    finally:
-        db.close()
 
 
 def origin_check(request: Request):
@@ -108,7 +70,7 @@ def current_user(request: Request):
 
 def start_session(response: Response, user_id: str):
     token = secrets.token_urlsafe(32)
-    with connect() as db:
+    with connect(write=True) as db:
         db.execute('DELETE FROM sessions WHERE expires < ?', (time.time(),))
         db.execute('INSERT INTO sessions VALUES (?, ?, ?)', (session_hash(token), user_id, time.time() + LIFETIME))
     response.set_cookie(COOKIE, token, max_age=LIFETIME, httponly=True, secure=os.getenv('COOKIE_SECURE') == '1', samesite='strict', path='/')
@@ -140,10 +102,10 @@ def signup(body: Registration, response: Response):
     user_id, salt = secrets.token_hex(16), secrets.token_hex(16)
     hashed = password_hash(body.password, salt)
     try:
-        with connect() as db:
+        with connect(write=True) as db:
             db.execute('INSERT INTO users(id,name,email,salt,password_hash) VALUES (?,?,?,?,?)', (user_id, name, email, salt, hashed))
             db.execute('INSERT INTO public_profiles(user_id,alias,visible) VALUES(?,?,1)', (user_id, ''))
-    except sqlite3.IntegrityError as exc:
+    except IntegrityError as exc:
         raise HTTPException(409, 'An account with this email already exists. Please sign in.') from exc
     start_session(response, user_id)
     return public_user({'id':user_id,'name':name,'email':email})
@@ -170,7 +132,7 @@ def me(response: Response, user=Depends(current_user)):
 
 @router.post('/signout', dependencies=[Depends(origin_check)])
 def signout(request: Request, response: Response):
-    with connect() as db:
+    with connect(write=True) as db:
         db.execute('DELETE FROM sessions WHERE token_hash=?', (session_hash(request.cookies.get(COOKIE, '')),))
     response.delete_cookie(COOKIE, path='/')
     return {'status': 'signed_out'}
@@ -193,9 +155,8 @@ class ProgressEvent(BaseModel):
 def update_progress(body: ProgressEvent, user=Depends(current_user)):
     if body.lesson_id not in LESSONS:
         raise HTTPException(422, 'Unknown lesson.')
-    with connect() as db:
+    with connect(write=True) as db:
         # Serialize read/merge/write so simultaneous lesson updates are not lost.
-        db.execute('BEGIN IMMEDIATE')
         data = json.loads(db.execute('SELECT progress FROM users WHERE id=?', (user['id'],)).fetchone()['progress'])
         was_complete = complete(body.lesson_id, data)
         if not unlocked(body.lesson_id, data):
@@ -241,7 +202,7 @@ def save_draft(challenge_id: str, body: Draft, user=Depends(current_user)):
         raise HTTPException(409, 'Your account changed. Reload before saving code.')
     if get_challenge(challenge_id) is None:
         raise HTTPException(422, 'Unknown challenge.')
-    with connect() as db:
+    with connect(write=True) as db:
         db.execute('INSERT INTO drafts(user_id,challenge_id,code,updated_at) VALUES(?,?,?,?) ON CONFLICT(user_id,challenge_id) DO UPDATE SET code=excluded.code,updated_at=excluded.updated_at',
                    (user['id'], challenge_id, body.code, time.time()))
     return {'status':'saved'}

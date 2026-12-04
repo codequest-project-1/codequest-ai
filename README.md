@@ -30,7 +30,7 @@ Guest progress is stored in localStorage on this browser and origin. Use the sam
 
 ## Sign up and sign in
 
-Use **Sign in / Sign up** in the header to create an account or return to one. Account lesson progress is saved to the backend's local SQLite database, separately from guest progress. Session cookies are HTTP-only and passwords are stored as salted hashes. The database is created automatically and excluded from source control. See [account behavior and testing](docs/ACCOUNTS.md).
+Use **Sign in / Sign up** in the header to create an account or return to one. Account progress, drafts and XP use local SQLite by default, or Neon PostgreSQL when the backend's private `DATABASE_URL` is configured. Switching databases does not migrate existing local accounts. Session cookies are HTTP-only and passwords are stored as salted hashes. See [account behavior and testing](docs/ACCOUNTS.md) and [Neon setup](docs/NEON.md).
 
 ## Project memory
 

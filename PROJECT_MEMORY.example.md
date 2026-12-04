@@ -15,7 +15,7 @@ Copy this file to `PROJECT_MEMORY.md` on a fresh clone and update that local fil
 ## Architecture and constraints
 
 - `frontend/`: React, TypeScript, Vite, Tailwind and Monaco.
-- `backend/`: FastAPI accounts, progress, course, tutor and runner integration. SQLite data is local and ignored.
+- `backend/`: FastAPI accounts, progress, course, tutor and runner integration. SQLite is the local default; a private `DATABASE_URL` selects PostgreSQL/Neon. See `docs/NEON.md`. Existing local data is not automatically migrated.
 - `execution-service/`: private authenticated worker with Docker access. Student code runs only in restricted disposable containers, never inside the API or directly on the host.
 - Deployment preparation is in `Dockerfile`, `deploy/` and `docs/DEPLOYMENT.md`: same-origin frontend/API behind HTTPS, persistent database volume and a separate private gVisor/Docker runner VM. Production requires sign-in for execution/AI and uses durable execution quotas; local guest execution remains available.
 - Local ports: frontend 5173, API 8000, private worker 8001. `scripts/start_execution.py` starts API and worker with a temporary shared token.
@@ -24,7 +24,7 @@ Copy this file to `PROJECT_MEMORY.md` on a fresh clone and update that local fil
 ## Working agreement and future scope
 
 - Read `AGENTS.md`; preserve existing changes and work in reviewable batches.
-- Keep `.env`, databases, dependencies, build/test output and local reports out of Git.
+- Keep `.env`, `.env.local`, `.neon`, local agent configuration, databases, dependencies, build/test output and local reports out of Git.
 - Public source hosting does not deploy the application. Deployment was requested on Nov27; confirm actual hosting selection and live verification in local memory before claiming the site is online. Broader tracing, interactive input and account recovery remain separate scope.
 - Record only checks actually performed in this clone; earlier development results do not establish that this machine is configured correctly.
 

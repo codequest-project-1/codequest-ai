@@ -34,3 +34,10 @@ Thumbs.db
 PROJECT_MEMORY.md
 deploy/*.env
 deploy/secrets/
+
+# Local Neon linkage and agent credentials are not project source.
+/.neon
+/.codex/
+/.mcp.json
+/.agents/
+/skills-lock.json

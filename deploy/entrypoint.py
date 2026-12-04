@@ -27,7 +27,9 @@ def main():
         module, port = 'app.main:app', '8000'
         proxy = ['--proxy-headers', '--forwarded-allow-ips=*']
     else:
-        os.environ.pop('GROQ_API_KEY', None)
+        for name in tuple(os.environ):
+            if name in {'GROQ_API_KEY','DATABASE_URL','DATABASE_URL_UNPOOLED'} or name.startswith('NEON_'):
+                os.environ.pop(name, None)
         if os.getenv('RUNNER_RUNTIME') != 'runsc':
             raise SystemExit('The online worker requires RUNNER_RUNTIME=runsc. No fallback runtime is allowed.')
         module, port, proxy = 'service:app', '8001', ['--no-proxy-headers']

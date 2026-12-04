@@ -27,8 +27,10 @@ def main():
                 raise RuntimeError(f'Create the virtual environment in {folder} first. See docs/EXECUTION.md.')
             child_environment = environment.copy()
             if folder == 'execution-service':
-                # The private execution worker has no reason to know an AI key.
-                child_environment.pop('GROQ_API_KEY', None)
+                # The private execution worker needs neither AI nor database credentials.
+                for name in tuple(child_environment):
+                    if name in {'GROQ_API_KEY','DATABASE_URL','DATABASE_URL_UNPOOLED'} or name.startswith('NEON_'):
+                        child_environment.pop(name, None)
             children.append(subprocess.Popen([str(python), '-m', 'uvicorn', module, '--host', '127.0.0.1', '--port', str(port)], cwd=root/folder, env=child_environment, creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0))
         print('Starting API on port 8000 and private worker on port 8001. Keep this terminal open.', flush=True)
         print('The private connection token is generated for this session and is never printed or stored.', flush=True)

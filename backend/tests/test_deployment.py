@@ -14,6 +14,7 @@ from app.accounts import attempts
 from app.deployment import mount_frontend, runner_url
 from app.main import app
 from app.practice import runner_call
+import database_fixture
 
 
 ORIGIN = 'https://codequest.example.test'
@@ -24,9 +25,10 @@ RESULT = {'status': 'ok', 'stdout': '15\n', 'stderr': '', 'exit_code': 0}
 class DeploymentTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
+        self.database_settings = database_fixture.environment(self.directory.name)
         self.environment = patch.dict(os.environ, {
             'APP_ENV': 'production', 'APP_ORIGIN': ORIGIN, 'COOKIE_SECURE': '1',
-            'ACCOUNTS_DB': str(Path(self.directory.name) / 'accounts.sqlite3'),
+            **self.database_settings,
         })
         self.environment.start()
         attempts.clear()
@@ -34,6 +36,7 @@ class DeploymentTests(unittest.TestCase):
 
     def tearDown(self):
         self.client.close()
+        database_fixture.cleanup(self.database_settings)
         self.environment.stop()
         self.directory.cleanup()
 

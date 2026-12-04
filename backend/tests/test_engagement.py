@@ -133,7 +133,7 @@ class EngagementTests(unittest.TestCase):
         with patch('app.engagement.today',return_value=end+timedelta(days=2)):
             self.assertEqual(summary(self.owner)['streak'],0)
         with connect() as db:
-            self.assertEqual(db.execute('SELECT COUNT(*) FROM learning_activity WHERE user_id=?',(self.owner,)).fetchone()[0],3)
+            self.assertEqual(db.execute('SELECT COUNT(*) AS total FROM learning_activity WHERE user_id=?',(self.owner,)).fetchone()['total'],3)
 
     def test_leaderboard_defaults_on_after_naming_and_returns_top_three_and_own_rank(self):
         self.join()

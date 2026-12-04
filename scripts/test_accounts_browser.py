@@ -15,6 +15,9 @@ with socket.socket() as connection:
 with tempfile.TemporaryDirectory(prefix='codequest-auth-test-') as temporary:
     environment = os.environ.copy()
     environment['ACCOUNTS_DB'] = str(Path(temporary)/'accounts.sqlite3')
+    environment['DATABASE_URL'] = ''
+    environment['DATABASE_URL_UNPOOLED'] = ''
+    environment['DATABASE_SCHEMA'] = 'codequest'
     environment['AUTH_TEST_API'] = 'http://127.0.0.1:8002'
     server = subprocess.Popen([str(root/'backend/.venv/Scripts/python.exe'),'-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8002'], cwd=root/'backend',env=environment,creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
     try:

@@ -8,6 +8,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 from app.main import app
 from app.accounts import attempts, connect, COOKIE
+import database_fixture
 
 ORIGIN = {'Origin':'http://127.0.0.1:5173'}
 
@@ -15,13 +16,15 @@ ORIGIN = {'Origin':'http://127.0.0.1:5173'}
 class AccountTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
-        self.environment = patch.dict(os.environ, {'ACCOUNTS_DB':str(Path(self.directory.name)/'accounts.sqlite3')})
+        self.database_settings = database_fixture.environment(self.directory.name)
+        self.environment = patch.dict(os.environ, self.database_settings)
         self.environment.start()
         attempts.clear()
         self.client = TestClient(app, headers=ORIGIN)
 
     def tearDown(self):
         self.client.close()
+        database_fixture.cleanup(self.database_settings)
         self.environment.stop()
         self.directory.cleanup()
 
@@ -39,7 +42,7 @@ class AccountTests(unittest.TestCase):
         with connect() as db:
             row=db.execute('SELECT * FROM users').fetchone()
             self.assertNotEqual(row['password_hash'],'a-unique-test-passphrase')
-            token=db.execute('SELECT token_hash FROM sessions').fetchone()[0]
+            token=db.execute('SELECT token_hash FROM sessions').fetchone()['token_hash']
             self.assertNotEqual(token,self.client.cookies.get(COOKIE))
         self.assertEqual(self.client.get('/api/auth/me').json()['name'],'Learner')
         with TestClient(app) as other:

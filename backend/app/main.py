@@ -14,6 +14,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.responses import JSONResponse
 from .deployment import BodyLimitMiddleware, mount_frontend
+from .storage import DatabaseUnavailable
 
 app = FastAPI(
     title="CodeQuest AI API",
@@ -35,6 +36,11 @@ app.include_router(account_router)
 app.include_router(tutor_router)
 app.include_router(visualization_router)
 app.include_router(engagement_router)
+
+
+@app.exception_handler(DatabaseUnavailable)
+async def storage_unavailable(request, exception):
+    return JSONResponse(status_code=503, content={'detail': 'Account storage is temporarily unavailable. Please retry shortly.'}, headers={'Cache-Control': 'no-store'})
 
 
 @app.exception_handler(RequestValidationError)

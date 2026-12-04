@@ -57,9 +57,7 @@ def execution_access(request: Request):
     ip = request.client.host if request.client else 'unknown'
     limits = [(f'user:{user["id"]}', 60, 12), (f'user:{user["id"]}', 86400, 200),
               (f'ip:{ip}', 60, 30), ('all', 60, 60), ('all', 86400, 1000)]
-    with connect() as db:
-        db.execute('CREATE TABLE IF NOT EXISTS execution_usage (owner TEXT, period INTEGER, bucket INTEGER, count INTEGER NOT NULL, PRIMARY KEY(owner,period,bucket))')
-        db.execute('BEGIN IMMEDIATE')
+    with connect(write=True) as db:
         db.execute('DELETE FROM execution_usage WHERE bucket * period < ?', (now - 172800,))
         for owner, period, limit in limits:
             bucket = now // period
@@ -68,7 +66,7 @@ def execution_access(request: Request):
                 raise HTTPException(429, 'Online practice limit reached. Review your lesson and retry after the cooldown.',
                                     headers={'Retry-After': str(period - now % period)})
         for owner, period, _ in limits:
-            db.execute('INSERT INTO execution_usage VALUES(?,?,?,1) ON CONFLICT(owner,period,bucket) DO UPDATE SET count=count+1',
+            db.execute('INSERT INTO execution_usage VALUES(?,?,?,1) ON CONFLICT(owner,period,bucket) DO UPDATE SET count=execution_usage.count+1',
                        (owner, period, now // period))
 
 

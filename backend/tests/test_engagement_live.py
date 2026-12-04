@@ -44,7 +44,7 @@ class EngagementLiveTests(unittest.TestCase):
             real_results[cid]=self.call('check',{'challenge_id':cid,'code':SOLUTIONS[cid]['code']})
             self.assertTrue(real_results[cid]['passed'])
         with tempfile.TemporaryDirectory(prefix='codequest-xp-live-') as directory:
-            with patch.dict(os.environ,{'ACCOUNTS_DB':str(Path(directory)/'accounts.sqlite3')}), TestClient(app,headers={'Origin':'http://127.0.0.1:5173'}) as client:
+            with patch.dict(os.environ,{'ACCOUNTS_DB':str(Path(directory)/'accounts.sqlite3'),'DATABASE_URL':'','DATABASE_SCHEMA':'codequest'}), TestClient(app,headers={'Origin':'http://127.0.0.1:5173'}) as client:
                 registration=client.post('/api/auth/signup',json={'name':'Live XP fixture','email':'xp-live@example.test','password':'isolated-test-passphrase'})
                 self.assertEqual(registration.status_code,201)
                 client.headers['X-CodeQuest-Owner']=registration.json()['id']

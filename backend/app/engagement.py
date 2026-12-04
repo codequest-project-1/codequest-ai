@@ -40,20 +40,19 @@ def actor(request: Request):
 
 
 def activity(db, user_id, key, day):
-    db.execute('INSERT OR IGNORE INTO learning_activity VALUES(?,?,?)', (user_id, key, day.isoformat()))
+    db.execute('INSERT INTO learning_activity VALUES(?,?,?) ON CONFLICT DO NOTHING', (user_id, key, day.isoformat()))
 
 
 def record_help(user_id, challenge_id, level):
-    with connect() as db:
-        db.execute('INSERT INTO coding_progress(user_id,challenge_id,help_level) VALUES(?,?,?) ON CONFLICT(user_id,challenge_id) DO UPDATE SET help_level=MAX(help_level,excluded.help_level)',
+    with connect(write=True) as db:
+        db.execute('INSERT INTO coding_progress(user_id,challenge_id,help_level) VALUES(?,?,?) ON CONFLICT(user_id,challenge_id) DO UPDATE SET help_level=CASE WHEN coding_progress.help_level>excluded.help_level THEN coding_progress.help_level ELSE excluded.help_level END',
                    (user_id, challenge_id, level))
 
 
 def record_check(user_id, challenge_id, passed):
     day = today()
-    with connect() as db:
-        db.execute('BEGIN IMMEDIATE')
-        db.execute('INSERT OR IGNORE INTO coding_progress(user_id,challenge_id) VALUES(?,?)', (user_id, challenge_id))
+    with connect(write=True) as db:
+        db.execute('INSERT INTO coding_progress(user_id,challenge_id) VALUES(?,?) ON CONFLICT DO NOTHING', (user_id, challenge_id))
         row = db.execute('SELECT * FROM coding_progress WHERE user_id=? AND challenge_id=?', (user_id, challenge_id)).fetchone()
         award = 0
         mode = row['solve_mode']
@@ -65,7 +64,7 @@ def record_check(user_id, challenge_id, passed):
         # A real, fully returned check is meaningful practice even when it fails.
         # Repeated checks can maintain a daily habit but never duplicate XP.
         activity(db, user_id, 'check:' + challenge_id + ':' + day.isoformat(), day)
-        total = db.execute('SELECT COALESCE(SUM(xp),0) FROM coding_progress WHERE user_id=?', (user_id,)).fetchone()[0]
+        total = db.execute('SELECT COALESCE(SUM(xp),0) AS total FROM coding_progress WHERE user_id=?', (user_id,)).fetchone()['total']
     message = f'+{award} XP saved.' if award else (
         'No XP yet. Pass all three checks to earn this exercise\'s first-solve reward.' if mode is None else
         'No additional XP. Keep practising; each challenge rewards its first successful check only.')
@@ -76,7 +75,7 @@ def summary(user_id):
     with connect() as db:
         user = db.execute('SELECT progress FROM users WHERE id=?', (user_id,)).fetchone()
         rows = [dict(row) for row in db.execute('SELECT challenge_id,help_level,xp,solve_mode,completed_on,checks FROM coding_progress WHERE user_id=?', (user_id,))]
-        days = [date.fromisoformat(row[0]) for row in db.execute('SELECT DISTINCT day FROM learning_activity WHERE user_id=? ORDER BY day', (user_id,))]
+        days = [date.fromisoformat(row['day']) for row in db.execute('SELECT DISTINCT day FROM learning_activity WHERE user_id=? ORDER BY day', (user_id,))]
         profile = db.execute('SELECT alias,visible FROM public_profiles WHERE user_id=?', (user_id,)).fetchone()
     progress = json.loads(user['progress'])
     base = rewards(progress)
@@ -135,7 +134,7 @@ def update_profile(body: Profile, user=Depends(current_user)):
     alias = body.alias.strip()
     if not re.fullmatch(r'[\w -]{2,24}', alias):
         raise HTTPException(422, 'Choose a display name with 2–24 letters, numbers, spaces, underscores or hyphens. Do not use an email address.')
-    with connect() as db:
+    with connect(write=True) as db:
         db.execute('INSERT INTO public_profiles VALUES(?,?,1) ON CONFLICT(user_id) DO UPDATE SET alias=excluded.alias,visible=1', (user['id'], alias))
     return {'alias':alias,'visible':True}
 
@@ -151,7 +150,7 @@ def leaderboard(request: Request):
         except HTTPException as exc:
             if exc.status_code != 401: raise
     with connect() as db:
-        rows = db.execute("SELECT users.id,users.progress,public_profiles.alias,COALESCE(SUM(coding_progress.xp),0) AS coding_xp FROM users JOIN public_profiles ON users.id=public_profiles.user_id LEFT JOIN coding_progress ON users.id=coding_progress.user_id WHERE public_profiles.visible=1 AND LENGTH(TRIM(public_profiles.alias))>=2 GROUP BY users.id").fetchall()
+        rows = db.execute("SELECT users.id,users.progress,public_profiles.alias,COALESCE(SUM(coding_progress.xp),0) AS coding_xp FROM users JOIN public_profiles ON users.id=public_profiles.user_id LEFT JOIN coding_progress ON users.id=coding_progress.user_id WHERE public_profiles.visible=1 AND LENGTH(TRIM(public_profiles.alias))>=2 GROUP BY users.id,users.progress,public_profiles.alias").fetchall()
     entries = [{'user_id':row['id'],'name':row['alias'],'xp':rewards(json.loads(row['progress']))['xp']+row['coding_xp']} for row in rows]
     entries.sort(key=lambda item:(-item['xp'],item['name'].casefold(),item['user_id']))
     ranked, previous_xp, rank = [], None, 0

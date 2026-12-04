@@ -1,10 +1,22 @@
 # Deploying CodeQuest AI
 
-Status: deployment preparation. The requested split-host route is Vercel for the frontend, Render for FastAPI and Neon for PostgreSQL. The backend now supports Neon; private connection settings and validation are described in [NEON.md](NEON.md). A same-origin `/api` proxy and a verified separate Docker/gVisor execution host are still needed for that route. No live deployment is established by publishing these files.
+The split-host route uses Vercel for the frontend, Render for FastAPI and Neon for PostgreSQL. Private database configuration and validation are described in [NEON.md](NEON.md). `frontend/vercel.json` forwards `/api/*` to the selected Render API, disables API caching and supplies the SPA fallback. The separate Docker/gVisor execution host still requires deployment and verification; publishing the frontend/API does not establish working Run, Check or Trace.
 
 User decision (2026-12-01): **free hosting only**. Do not upgrade an account, purchase a domain or substitute paid resources covered only by temporary trial credits.
 
 The Compose instructions below describe the alternative two-VM layout; they do not provision a Render service or Vercel project. On Render use `APP_ENV=production`, set private database variables through its Environment settings and restart/redeploy the service. Do not upload an `.env` file to Git.
+
+## Vercel and Render configuration
+
+On Vercel select the free Hobby plan, Vite framework and `frontend` root directory, with `npm ci`, `npm run build` and output `dist`. Deploy the production `main` branch; changes to `frontend/vercel.json` require a new deployment. The external API rewrite must precede the SPA fallback. No database, Groq or runner credentials belong in frontend environment variables.
+
+On Render use a Free Python web service in Singapore, with the repository root directory left blank. Shared course files are outside `backend`, so choosing that subdirectory as the service root breaks course loading. Build with `pip install -r backend/requirements.txt` and start with `python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT --workers 1`. Set the health path to `/api/health` and `PYTHON_VERSION=3.13.7` (the current local Python version).
+
+Set `APP_ENV=production`, `COOKIE_SECURE=1` and `APP_ORIGIN` to the exact stable Vercel HTTPS origin, without a trailing slash. Configure the private pooled/direct Neon URLs, `DATABASE_SCHEMA=codequest` and Groq settings through Render's Environment settings. When changing the frontend domain, update `APP_ORIGIN` and redeploy the backend. Keep only one API process while account/AI rate limits are process-local.
+
+Check `/api/health` on both hosts; the Vercel URL must return API JSON rather than `index.html`. Check origin enforcement, sign-in cookies, saved progress and leaderboard through the stable Vercel origin. API replies must not be cached. A healthy API process does not validate account persistence or runner availability. Existing local SQLite accounts are not automatically migrated into Neon.
+
+Only configure `RUNNER_URL` and the matching private `RUNNER_TOKEN` after a separate eligible host has verified Docker/gVisor isolation. Until then execution fails closed; written teaching, accounts and configured AI tutoring can still work. Free Render services can sleep, so allow startup time when checking the API.
 
 ## Alternative VM hosting candidate
 
